@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import CatStepSpawner from './components/CatStepSpawner';
 import Navbar from './components/Navbar';
 import { AuthProvider } from './context/AuthContext';
 import { useAuth } from './context/useAuth';
@@ -45,6 +46,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
+        <CatStepSpawner />
         <div className="app-shell">
           <Navbar />
           <main className="app-main">
