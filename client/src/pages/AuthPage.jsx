@@ -28,8 +28,8 @@ export default function AuthPage() {
   }
 
   return (
-    <section className="panel">
-      <h1>{isRegister ? 'Join Catinder 🐾' : 'Welcome Back 😺'}</h1>
+    <section className="panel auth-box">
+      <h1 className="auth-title">{isRegister ? 'Join Catinder 🐾' : 'Welcome Back'}</h1>
       <p className="subtitle">
         {isRegister
           ? 'Create an account to set up your cat profile.'

@@ -36,16 +36,21 @@ body {
 
 .navbar-brand {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  padding: 8px 0;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  padding: 12px 0 8px;
 }
 
 .brand-logo {
-  font-size: 1.4rem;
+  font-size: 6.3rem;
   font-weight: 800;
+  line-height: 1.1;
   color: #ff5864;
   letter-spacing: -0.02em;
+  animation: fadeIn 0.55s ease-out both;
 }
 
 .navbar-links {
@@ -80,6 +85,34 @@ body {
   border-radius: 20px;
   padding: 20px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+}
+
+.auth-box {
+  animation: fadeSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.auth-title {
+  animation: fadeIn 0.55s ease-out 0.15s both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .panel h1 {
