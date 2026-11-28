@@ -1,0 +1,346 @@
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #1f2937;
+  background-color: #fff8f5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #ffe4e6 0%, #fff8f5 60%);
+}
+
+.app-shell {
+  max-width: 420px;
+  min-height: 100vh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px 28px;
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navbar */
+.navbar {
+  margin-bottom: 16px;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+}
+
+.brand-logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #ff5864;
+  letter-spacing: -0.02em;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 8px;
+  background: #ffffff;
+  padding: 6px;
+  border-radius: 999px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.navbar-links a {
+  flex: 1;
+  text-align: center;
+  text-decoration: none;
+  color: #4b5563;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 8px 10px;
+  border-radius: 999px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.navbar-links a.active {
+  background: #ff5864;
+  color: #ffffff;
+}
+
+/* Panels & Forms */
+.panel {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+}
+
+.panel h1 {
+  margin: 0 0 6px;
+  font-size: 1.4rem;
+}
+
+.subtitle {
+  margin: 0 0 16px;
+  color: #6b7280;
+  font-size: 0.92rem;
+}
+
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-stack label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.form-stack input,
+.form-stack textarea {
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.form-stack input:focus,
+.form-stack textarea:focus {
+  outline: 2px solid #ff5864;
+  border-color: transparent;
+}
+
+/* Cat Card */
+.cat-card {
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+
+.cat-card-image-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: #ffe4e6;
+}
+
+.cat-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cat-card-body {
+  padding: 16px;
+}
+
+.cat-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cat-card-header h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.vibe-badge {
+  background: #fff1f2;
+  color: #e11d48;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.cat-card-bio {
+  margin: 10px 0 0;
+  color: #4b5563;
+  line-height: 1.45;
+}
+
+.cat-card-owner {
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+/* Swipe Deck & Buttons */
+.swipe-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.swipe-actions {
+  display: flex;
+  gap: 14px;
+}
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  transition: transform 0.1s, opacity 0.15s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: #ff5864;
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.btn-hiss {
+  flex: 1;
+  background: #ffffff;
+  color: #4b5563;
+  border: 2px solid #e5e7eb;
+  font-size: 1.05rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.btn-purr {
+  flex: 1;
+  background: #ff5864;
+  color: #ffffff;
+  font-size: 1.05rem;
+  box-shadow: 0 6px 16px rgba(255, 88, 100, 0.35);
+}
+
+.btn-ghost {
+  background: none;
+  border: none;
+  color: #6b7280;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.btn-link {
+  margin-top: 14px;
+  width: 100%;
+  background: none;
+  border: none;
+  color: #ff5864;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* States, Alerts & Modal */
+.alert-error {
+  background: #fef2f2;
+  color: #b91c1c;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  margin: 0 0 12px;
+}
+
+.alert-success {
+  background: #ecfdf5;
+  color: #047857;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  margin: 0 0 12px;
+}
+
+.empty-state {
+  text-align: center;
+  background: #ffffff;
+  padding: 36px 20px;
+  border-radius: 20px;
+  color: #4b5563;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+.empty-emoji {
+  font-size: 2.5rem;
+  margin: 0 0 8px;
+}
+
+.preview-section {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #f3f4f6;
+}
+
+.preview-title {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.matches-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.modal-card {
+  max-width: 360px;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 28px 22px;
+  text-align: center;
+}
+
+.modal-emoji {
+  font-size: 3rem;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.modal-actions .btn {
+  flex: 1;
+}
