@@ -9,5 +9,7 @@ export default defineConfig({
     apply: "serve",
   },
   plugins: [react()],
-  port: env.PORT || 3000,
+  server: {
+    port: 3000,
+  },
 });
