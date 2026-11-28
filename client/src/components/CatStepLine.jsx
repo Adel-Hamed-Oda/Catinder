@@ -28,12 +28,11 @@ export default function CatStepLine({
 }) {
   // First step is drawn instantly on mount
   const [visibleSteps, setVisibleSteps] = useState(1);
-  const [fading, setFading] = useState(false);
 
   useEffect(() => {
     const timers = [];
 
-    // Draw remaining steps every 0.5s
+    // Draw each subsequent step every 0.5s
     for (let i = 2; i <= stepCount; i += 1) {
       timers.push(
         setTimeout(() => {
@@ -42,20 +41,12 @@ export default function CatStepLine({
       );
     }
 
-    const lastStepTime = (stepCount - 1) * 500;
-
-    // 3s after the steps finish drawing, fade the line away
-    timers.push(
-      setTimeout(() => {
-        setFading(true);
-      }, lastStepTime + 3000)
-    );
-
-    // Remove component from DOM once the 0.8s fade-out completes
+    // Last step appears at (stepCount - 1) * 500ms, holds 3000ms, then fades for 700ms
+    const totalDuration = (stepCount - 1) * 500 + 3800;
     timers.push(
       setTimeout(() => {
         onDone(id);
-      }, lastStepTime + 3800)
+      }, totalDuration)
     );
 
     return () => {
@@ -65,7 +56,7 @@ export default function CatStepLine({
 
   return (
     <div
-      className={`cat-step-line${fading ? ' cat-step-line-fade' : ''}`}
+      className="cat-step-line"
       style={{
         top: `${top}%`,
         left: `${left}%`,

@@ -37,12 +37,6 @@ body {
 .cat-step-line {
   position: absolute;
   height: 0;
-  opacity: 1;
-  transition: opacity 0.8s ease-out;
-}
-
-.cat-step-line-fade {
-  opacity: 0;
 }
 
 .cat-step {
@@ -50,6 +44,17 @@ body {
   top: -13px;
   color: rgba(255, 88, 100, 0.38);
   display: inline-flex;
+  opacity: 1;
+  animation: stepFadeOut 0.7s ease-out 3s forwards;
+}
+
+@keyframes stepFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }
 
 .cat-step-left {
