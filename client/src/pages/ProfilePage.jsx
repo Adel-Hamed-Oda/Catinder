@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
 import CatCard from '../components/CatCard';
 import { useAuth } from '../context/useAuth';
 
@@ -14,8 +15,6 @@ export default function ProfilePage() {
     bio: myCat?.bio || '',
     imageUrl: myCat?.imageUrl || '',
   }));
-  const [status, setStatus] = useState('');
-  const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
 
   function handleChange(e) {
@@ -25,8 +24,6 @@ export default function ProfilePage() {
 
   async function handleSubmit(e) {
     e.preventDefault();
-    setError('');
-    setStatus('');
     setSaving(true);
 
     try {
@@ -35,13 +32,12 @@ export default function ProfilePage() {
         ...form,
         age: Number(form.age),
       });
+      toast.success('Cat profile saved! 🐾');
       if (!hadCat) {
         navigate('/');
-      } else {
-        setStatus('Cat profile saved! 🐾');
       }
     } catch (err) {
-      setError(err.message || 'Failed to save cat profile.');
+      toast.error(err.message || 'Failed to save cat profile.');
     } finally {
       setSaving(false);
     }
@@ -51,9 +47,6 @@ export default function ProfilePage() {
     <section className="panel">
       <h1>{myCat ? 'Edit Your Cat 🐱' : 'Create Your Cat Profile 🐱'}</h1>
       <p className="subtitle">Show off your cat&apos;s best angle to the friend group.</p>
-
-      {error && <p className="alert-error">{error}</p>}
-      {status && <p className="alert-success">{status}</p>}
 
       <form onSubmit={handleSubmit} className="form-stack">
         <label>

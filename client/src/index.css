@@ -15,12 +15,54 @@ body {
 }
 
 .app-shell {
+  position: relative;
+  z-index: 1;
   max-width: 420px;
   min-height: 100vh;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   padding: 12px 16px 28px;
+}
+
+/* Background Cat Steps */
+.cat-step-spawner {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.cat-step-line {
+  position: absolute;
+  height: 0;
+}
+
+.cat-step {
+  position: absolute;
+  top: -13px;
+  color: rgba(255, 88, 100, 0.38);
+  display: inline-flex;
+  opacity: 1;
+  animation: stepFadeOut 0.7s ease-out 3s forwards;
+}
+
+@keyframes stepFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.cat-step-left {
+  transform: translateY(-11px) rotate(85deg);
+}
+
+.cat-step-right {
+  transform: translateY(11px) rotate(95deg);
 }
 
 .app-main {
@@ -36,16 +78,21 @@ body {
 
 .navbar-brand {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  padding: 8px 0;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  padding: 12px 0 8px;
 }
 
 .brand-logo {
-  font-size: 1.4rem;
+  font-size: 6.3rem;
   font-weight: 800;
+  line-height: 1.1;
   color: #ff5864;
   letter-spacing: -0.02em;
+  animation: fadeIn 0.55s ease-out both;
 }
 
 .navbar-links {
@@ -80,6 +127,34 @@ body {
   border-radius: 20px;
   padding: 20px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+}
+
+.auth-box {
+  animation: fadeSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.auth-title {
+  animation: fadeIn 0.55s ease-out 0.15s both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .panel h1 {
@@ -260,25 +335,7 @@ body {
   cursor: pointer;
 }
 
-/* States, Alerts & Modal */
-.alert-error {
-  background: #fef2f2;
-  color: #b91c1c;
-  padding: 10px 12px;
-  border-radius: 10px;
-  font-size: 0.88rem;
-  margin: 0 0 12px;
-}
-
-.alert-success {
-  background: #ecfdf5;
-  color: #047857;
-  padding: 10px 12px;
-  border-radius: 10px;
-  font-size: 0.88rem;
-  margin: 0 0 12px;
-}
-
+/* States & Modal */
 .empty-state {
   text-align: center;
   background: #ffffff;

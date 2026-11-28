@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { toast } from 'react-toastify';
 import { apiFetch } from '../api/client';
 import { AuthContext } from './useAuth';
 
@@ -25,8 +26,11 @@ export function AuthProvider({ children }) {
       .then((cat) => {
         if (active) setMyCat(cat || null);
       })
-      .catch(() => {
-        if (active) setMyCat(null);
+      .catch((err) => {
+        if (active) {
+          setMyCat(null);
+          toast.error(err.message || 'Could not load your cat profile.');
+        }
       })
       .finally(() => {
         if (active) setLoadingCat(false);

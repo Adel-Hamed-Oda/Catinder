@@ -1,4 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import CatStepSpawner from './components/CatStepSpawner';
 import Navbar from './components/Navbar';
 import { AuthProvider } from './context/AuthContext';
 import { useAuth } from './context/useAuth';
@@ -45,12 +48,21 @@ export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
+        <CatStepSpawner />
         <div className="app-shell">
           <Navbar />
           <main className="app-main">
             <AppRoutes />
           </main>
         </div>
+        <ToastContainer
+          position="top-right"
+          autoClose={3500}
+          newestOnTop
+          closeOnClick
+          pauseOnHover
+          theme="light"
+        />
       </AuthProvider>
     </BrowserRouter>
   );
