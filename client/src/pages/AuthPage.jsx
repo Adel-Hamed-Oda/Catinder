@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { toast } from 'react-toastify';
 import { useAuth } from '../context/useAuth';
 
 export default function AuthPage() {
@@ -6,12 +7,10 @@ export default function AuthPage() {
   const [isRegister, setIsRegister] = useState(false);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
   async function handleSubmit(e) {
     e.preventDefault();
-    setError('');
     setSubmitting(true);
 
     try {
@@ -21,7 +20,9 @@ export default function AuthPage() {
         await login(username.trim(), password);
       }
     } catch (err) {
-      setError(err.message || 'Could not reach the server. Is the backend running?');
+      toast.error(
+        err.message || 'Could not reach the server. Is the backend running?'
+      );
     } finally {
       setSubmitting(false);
     }
@@ -36,8 +37,6 @@ export default function AuthPage() {
           : 'Log in to find purr-fect matches for your cat.'}
       </p>
 
-      {error && <p className="alert-error">{error}</p>}
-
       <form onSubmit={handleSubmit} className="form-stack">
         <label>
           Username
@@ -45,7 +44,6 @@ export default function AuthPage() {
             type="text"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            placeholder="e.g. catlover99"
             required
           />
         </label>
@@ -69,10 +67,7 @@ export default function AuthPage() {
       <button
         type="button"
         className="btn-link"
-        onClick={() => {
-          setIsRegister((prev) => !prev);
-          setError('');
-        }}
+        onClick={() => setIsRegister((prev) => !prev)}
       >
         {isRegister
           ? 'Already have an account? Log in'

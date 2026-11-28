@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { toast } from 'react-toastify';
 import { apiFetch } from '../api/client';
 import CatCard from '../components/CatCard';
 import MatchModal from '../components/MatchModal';
@@ -9,7 +10,6 @@ export default function SwipePage() {
   const [loading, setLoading] = useState(true);
   const [swiping, setSwiping] = useState(false);
   const [matchedCat, setMatchedCat] = useState(null);
-  const [error, setError] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -19,7 +19,7 @@ export default function SwipePage() {
         if (active) setCats(Array.isArray(data) ? data : []);
       })
       .catch((err) => {
-        if (active) setError(err.message || 'Could not load cat feed.');
+        if (active) toast.error(err.message || 'Could not load cat feed.');
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -35,7 +35,6 @@ export default function SwipePage() {
   async function handleSwipe(direction) {
     if (!currentCat || swiping) return;
     setSwiping(true);
-    setError('');
 
     try {
       const result = await apiFetch(`/cats/${currentCat._id}/swipe`, {
@@ -48,7 +47,7 @@ export default function SwipePage() {
       }
       setCurrentIndex((idx) => idx + 1);
     } catch (err) {
-      setError(err.message || 'Could not save swipe.');
+      toast.error(err.message || 'Could not save swipe.');
     } finally {
       setSwiping(false);
     }
@@ -60,8 +59,6 @@ export default function SwipePage() {
 
   return (
     <section className="swipe-container">
-      {error && <p className="alert-error">{error}</p>}
-
       {currentCat ? (
         <>
           <CatCard cat={currentCat} />

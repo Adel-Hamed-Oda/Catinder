@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
+import { toast } from 'react-toastify';
 import { apiFetch } from '../api/client';
 import CatCard from '../components/CatCard';
 
 export default function MatchesPage() {
   const [matches, setMatches] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -15,7 +15,7 @@ export default function MatchesPage() {
         if (active) setMatches(Array.isArray(data) ? data : []);
       })
       .catch((err) => {
-        if (active) setError(err.message || 'Could not load matches.');
+        if (active) toast.error(err.message || 'Could not load matches.');
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -33,7 +33,6 @@ export default function MatchesPage() {
   return (
     <section className="panel">
       <h1>Your Matches ❤️</h1>
-      {error && <p className="alert-error">{error}</p>}
 
       {matches.length === 0 ? (
         <p className="subtitle">No mutual purrs yet—keep swiping!</p>
