@@ -1,3 +1,4 @@
+import { formatExpenditureLabel } from '../constants/catOptions';
 import { useLanguage } from '../i18n/useLanguage';
 
 function formatAgeSuffix(age, t) {
@@ -9,7 +10,7 @@ function formatAgeSuffix(age, t) {
   return t('card.ageSuffixYears', { age: num });
 }
 
-export default function CatCard({ cat }) {
+export default function CatCard({ cat, fadeDetails = false }) {
   const { t } = useLanguage();
 
   if (!cat) return null;
@@ -20,27 +21,31 @@ export default function CatCard({ cat }) {
     cat.domestication ? t(`options.domestication.${cat.domestication}`) : null,
   ].filter(Boolean);
 
+  const hasExpenditure =
+    cat.expenditure !== undefined && cat.expenditure !== null && cat.expenditure !== '';
+
   return (
-    <article className="cat-card">
+    <article className={`cat-card${fadeDetails ? ' cat-card-fade-details' : ''}`}>
       {cat.imageUrl ? (
-        <div className="cat-card-image-wrap">
+        <div className="cat-card-image-wrap cat-detail-fade-1">
           <img
             src={cat.imageUrl}
             alt={cat.name ? cat.name : t('card.catAlt')}
             className="cat-card-image"
+            draggable={false}
             onError={(e) => {
               e.currentTarget.style.display = 'none';
             }}
           />
         </div>
       ) : (
-        <div className="cat-card-banner" aria-hidden="true">
+        <div className="cat-card-banner cat-detail-fade-1" aria-hidden="true">
           <span className="cat-card-banner-icon">🐱</span>
         </div>
       )}
 
       <div className="cat-card-body">
-        <div className="cat-card-header">
+        <div className="cat-card-header cat-detail-fade-2">
           <h2>
             {cat.name ? cat.name : t('card.unnamed')}
             {formatAgeSuffix(cat.age, t)}
@@ -51,7 +56,7 @@ export default function CatCard({ cat }) {
         </div>
 
         {traits.length > 0 && (
-          <div className="cat-traits">
+          <div className="cat-traits cat-detail-fade-3">
             {traits.map((trait, idx) => (
               <span key={`${idx}-${trait}`} className="trait-pill">
                 {trait}
@@ -60,17 +65,26 @@ export default function CatCard({ cat }) {
           </div>
         )}
 
-        {cat.lookingFor && (
-          <p className="cat-looking-for">
-            <strong>{t('card.lookingForLabel')}</strong>{' '}
-            {t(`options.lookingFor.${cat.lookingFor}`)}
-          </p>
-        )}
+        <div className="cat-highlights cat-detail-fade-3">
+          {cat.lookingFor && (
+            <p className="cat-looking-for">
+              <strong>{t('card.lookingForLabel')}</strong>{' '}
+              {t(`options.lookingFor.${cat.lookingFor}`)}
+            </p>
+          )}
 
-        {cat.bio && <p className="cat-card-bio">{cat.bio}</p>}
+          {hasExpenditure && (
+            <p className="cat-expenditure">
+              <strong>{t('card.expenditureLabel')}</strong>{' '}
+              {formatExpenditureLabel(cat.expenditure, t)}
+            </p>
+          )}
+        </div>
+
+        {cat.bio && <p className="cat-card-bio cat-detail-fade-4">{cat.bio}</p>}
 
         {cat.owner?.username && (
-          <p className="cat-card-owner">
+          <p className="cat-card-owner cat-detail-fade-4">
             {t('card.owner', { username: cat.owner.username })}
           </p>
         )}

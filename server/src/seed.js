@@ -17,7 +17,20 @@ const DEMO_CATS = [
     domestication: 'Domesticated (Indoor)',
     vibe: 'giga-cat',
     lookingFor: 'Partner in Crime',
+    expenditure: 120,
     bio: 'Will knock your water glass off the table at 3 AM and stare directly into your soul.',
+  },
+  {
+    username: 'jamie',
+    name: 'Lady Marmalade',
+    gender: 'Female',
+    species: 'House Cat',
+    age: 2,
+    domestication: 'Domesticated (Indoor)',
+    vibe: 'housecat',
+    lookingFor: 'yearning for yarn',
+    expenditure: 90,
+    bio: 'Sir Whiskers is my chaotic roommate. I prefer sunny windowsills and polite company.',
   },
   {
     username: 'sam',
@@ -28,6 +41,7 @@ const DEMO_CATS = [
     domestication: 'Domesticated (Indoor)',
     vibe: 'salmon baby',
     lookingFor: 'Someone with Extra Tuna',
+    expenditure: 480,
     bio: 'Looking for someone who respects my 18-hour nap schedule and serves wet food on time.',
   },
   {
@@ -39,6 +53,7 @@ const DEMO_CATS = [
     domestication: 'Domesticated (Indoor/Outdoor)',
     vibe: 'smelly and fat podcast bro',
     lookingFor: 'Nap Buddy',
+    expenditure: 60,
     bio: 'Has 4 microphones on the scratching post and strong opinions on catnip economics.',
   },
   {
@@ -50,6 +65,7 @@ const DEMO_CATS = [
     domestication: 'Wild',
     vibe: 'fur(and)tuna hunter',
     lookingFor: 'Playdates & Zoomies',
+    expenditure: 650,
     bio: 'My ear tufts have their own zip code. Swipe right if you appreciate dramatic hissing.',
   },
   {
@@ -60,8 +76,9 @@ const DEMO_CATS = [
     age: 1,
     domestication: 'Semi-Feral (Streetwise)',
     vibe: 'fluffy-digger',
-    lookingFor: 'Someone with Extra Tuna',
-    bio: 'Only swipe right if your cat tree has at least three stories and heated cushions.',
+    lookingFor: 'laptop owner',
+    expenditure: 350,
+    bio: 'Only swipe right if your human leaves a warm MacBook open on the desk all day.',
   },
   {
     username: 'riley',
@@ -72,6 +89,7 @@ const DEMO_CATS = [
     domestication: 'Wild',
     vibe: 'tuna wife',
     lookingFor: 'Purr-fect Soulmate',
+    expenditure: 950,
     bio: 'Professional tail-biter and mountain climber. My tail doubles as a heated winter scarf.',
   },
   {
@@ -82,7 +100,8 @@ const DEMO_CATS = [
     age: 7,
     domestication: 'Wild',
     vibe: 'purredditor',
-    lookingFor: 'Nap Buddy',
+    lookingFor: '"le box"',
+    expenditure: 20,
     bio: 'The body is round. Spends 14 hours a day moderating r/chonkers from my cave.',
   },
   {
@@ -93,7 +112,8 @@ const DEMO_CATS = [
     age: 4,
     domestication: 'Domesticated (Indoor)',
     vibe: 'housecat',
-    lookingFor: 'Purr-fect Soulmate',
+    lookingFor: 'enjoying catnip together',
+    expenditure: 150,
     bio: 'Certified blanket kneader. Will purr like a diesel engine if you scratch my chin.',
   },
 ];
@@ -126,7 +146,7 @@ async function runSeed() {
       );
 
       const cat = await Cat.findOneAndUpdate(
-        { owner: user._id },
+        { owner: user._id, name: demo.name },
         {
           owner: user._id,
           name: demo.name,
@@ -136,6 +156,7 @@ async function runSeed() {
           domestication: demo.domestication,
           vibe: demo.vibe,
           lookingFor: demo.lookingFor,
+          expenditure: demo.expenditure,
           bio: demo.bio,
           imageUrl: '',
         },
@@ -145,33 +166,52 @@ async function runSeed() {
       seededCats.push(cat);
     }
 
-    // Seed a sample mutual match between Sir Whiskers & Princess Toe-Beans
-    if (seededCats.length >= 2) {
-      const [catA, catB] = seededCats;
+    const sirWhiskers = seededCats.find((c) => c.name === 'Sir Whiskers');
+    const princessToeBeans = seededCats.find(
+      (c) => c.name === 'Princess Toe-Beans'
+    );
+    if (sirWhiskers && princessToeBeans) {
       await Swipe.findOneAndUpdate(
-        { fromCat: catA._id, toCat: catB._id },
+        { fromCat: sirWhiskers._id, toCat: princessToeBeans._id },
         { direction: 'like' },
         { upsert: true }
       );
       await Swipe.findOneAndUpdate(
-        { fromCat: catB._id, toCat: catA._id },
+        { fromCat: princessToeBeans._id, toCat: sirWhiskers._id },
         { direction: 'like' },
         { upsert: true }
       );
-      const pairKey = [catA._id.toString(), catB._id.toString()].sort().join('_');
+      const pairKey = [
+        sirWhiskers._id.toString(),
+        princessToeBeans._id.toString(),
+      ]
+        .sort()
+        .join('_');
       await Match.findOneAndUpdate(
         { pairKey },
-        { $setOnInsert: { cats: [catA._id, catB._id], pairKey } },
+        {
+          $setOnInsert: {
+            cats: [sirWhiskers._id, princessToeBeans._id],
+            pairKey,
+          },
+        },
         { upsert: true }
       );
     }
 
-    // Have the first 3 demo cats pre-like any non-demo cats so swiping right triggers a match
     const demoCatIds = seededCats.map((c) => c._id);
     const otherCats = await Cat.find({ _id: { $nin: demoCatIds } });
 
     for (const userCat of otherCats) {
-      for (const friendlyDemo of seededCats.slice(0, 3)) {
+      const compatibleDemos = seededCats
+        .filter(
+          (demoCat) =>
+            demoCat.gender !== userCat.gender &&
+            !demoCat.owner.equals(userCat.owner)
+        )
+        .slice(0, 2);
+
+      for (const friendlyDemo of compatibleDemos) {
         await Swipe.findOneAndUpdate(
           { fromCat: friendlyDemo._id, toCat: userCat._id },
           { direction: 'like' },

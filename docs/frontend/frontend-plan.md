@@ -25,14 +25,16 @@ The Catinder frontend is a single-page **React (Vite)** web application styled l
    - Top progress slider/bar showing current step and completion percentage, stepping one-by-one through: **Cat Name** → **Gender** (`Male` / `Female`) → **Age** (range slider `0–25`) → **Species** → **Wild or Domesticated** → **Personality** (dynamically filtered by Male vs. Female) → **Looking For** → **Bio** → **Username, Password & Retype Password**.
    - No photo URL input (profile images are omitted for now and reserved for future file uploads).
    - Centered oversized `🐾 Catinder` logo fading in at the top, with the card fading in and sliding up from below.
-2. **My Cat Profile Page (`/profile`):**
-   - Form to create or update the user's cat (`name`, `age`, `vibe`, `bio`, `imageUrl`) with an instant live preview of how their card looks.
-   - New users who haven't created a cat yet are guided here automatically before swiping.
-3. **Swipe Deck Page (`/`):**
-   - Fetches unswiped cats from `GET /api/cats/feed` and displays the top cat card (photo, name + age, vibe pill, and bio).
-   - Clicking **Hiss (❌)** sends `direction: "pass"` and advances to the next card.
-   - Clicking **Purr (❤️)** sends `direction: "like"`, shows the **Match Modal** if `matched: true`, and advances to the next card.
-   - Displays a cute empty state when all available cats have been swiped.
+2. **Auto-Hiding Top Navbar (`Navbar.jsx`):**
+   - Pinned at the top edge with two top-level tabs (**Home** and **Cats**) alongside the Logout, Theme, and Language controls.
+   - Automatically hides out of view when the mouse cursor moves away from the top edge and smoothly slides down whenever the cursor hovers near the top (`<= 76px`).
+3. **Cats Management Tab (`/cats`):**
+   - Allows an owner to manage **multiple cats**: switch which cat is currently active, edit any cat's traits with a live card preview, or click **`+ Add New Cat 🐾`** to run through the step-by-step creation wizard for an additional cat.
+   - New users without any cats yet are guided here automatically before swiping.
+4. **Home Tab (`/` & `/matches` via `HomePage.jsx`):**
+   - Features **2 sub-tabs** (**Swiping 🐾** and **Matches ❤️**) plus the `Swiping as:` active-cat selector when owning 2+ cats.
+   - **Swiping sub-tab (`/`):** Fetches unswiped opposite-gender cats from other owners via `GET /api/cats/feed?catId=...`, supporting both left/right mouse drag swiping and **Hiss (❌)** / **Purr (❤️)** buttons.
+   - **Matches sub-tab (`/matches`):** Shows all cats that mutually purred with the currently selected cat.
 4. **Match Celebration Modal:**
    - Overlay popup showing *"It's a Purr-fect Match! 😻"* with buttons to *Keep Swiping* or *View Matches*.
 5. **Matches Page (`/matches`):**

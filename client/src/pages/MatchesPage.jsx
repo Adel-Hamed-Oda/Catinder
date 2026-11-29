@@ -3,17 +3,21 @@ import { Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { apiFetch } from '../api/client';
 import CatCard from '../components/CatCard';
+import { useAuth } from '../context/useAuth';
 import { translateCurrent, useLanguage } from '../i18n/useLanguage';
 
 export default function MatchesPage() {
+  const { myCat } = useAuth();
   const { t } = useLanguage();
+  const activeCatId = myCat?._id;
   const [matches, setMatches] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!activeCatId) return undefined;
     let active = true;
 
-    apiFetch('/matches')
+    apiFetch(`/matches?catId=${activeCatId}`)
       .then((data) => {
         if (active) setMatches(Array.isArray(data) ? data : []);
       })
@@ -33,7 +37,7 @@ export default function MatchesPage() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [activeCatId]);
 
   if (loading) {
     return <p className="empty-state">{t('matches.loading')}</p>;
@@ -41,7 +45,11 @@ export default function MatchesPage() {
 
   return (
     <section className="panel">
-      <h1>{t('matches.title')}</h1>
+      <h1>
+        {myCat
+          ? t('matches.titleForCat', { name: myCat.name })
+          : t('matches.title')}
+      </h1>
 
       {matches.length === 0 ? (
         <div className="matches-empty">

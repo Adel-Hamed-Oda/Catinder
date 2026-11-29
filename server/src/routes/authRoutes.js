@@ -54,6 +54,7 @@ router.post('/register', async (req, res, next) => {
     return res.status(201).json({
       token,
       user: { id: user._id, username: user.username },
+      cats: [cat],
       cat,
     });
   } catch (err) {
@@ -84,11 +85,16 @@ router.post('/login', async (req, res, next) => {
       return res.status(401).json({ message: 'Invalid username or password.' });
     }
 
+    const cats = await Cat.find({ owner: user._id })
+      .populate('owner', 'username')
+      .sort({ createdAt: 1 });
     const token = signToken(user._id);
 
     return res.json({
       token,
       user: { id: user._id, username: user.username },
+      cats,
+      cat: cats[0] || null,
     });
   } catch (err) {
     return next(err);

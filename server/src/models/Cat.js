@@ -60,7 +60,7 @@ const catSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
       required: true,
-      unique: true,
+      index: true,
     },
     name: {
       type: String,
@@ -98,6 +98,13 @@ const catSchema = new mongoose.Schema(
       type: String,
       required: true,
       enum: LOOKING_FOR_OPTIONS,
+    },
+    expenditure: {
+      type: Number,
+      required: true,
+      min: 0,
+      max: 1000,
+      default: 50,
     },
     bio: {
       type: String,

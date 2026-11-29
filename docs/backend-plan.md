@@ -17,11 +17,12 @@ The Catinder backend is a minimal **Node.js + Express.js + MongoDB (Mongoose)** 
 1. **Authentication:**
    - Friends can register with a unique `username` and `password` (hashed with `bcryptjs`).
    - Logging in or registering returns a signed JWT (`jsonwebtoken`) valid for 7 days.
-2. **Cat Profile Management:**
-   - Each logged-in user can create and edit **one** cat profile for MVP (name, age, vibe/breed tag, short funny bio, and photo URL).
+2. **Multi-Cat Profile Management:**
+   - Each logged-in owner can create and manage **multiple** cat profiles (`GET /api/cats/mine`, `POST /api/cats`, `PUT /api/cats/:catId`).
 3. **Swipe Deck Feed:**
-   - Return a list of cats excluding the logged-in user's own cat and excluding any cats they have already swiped on.
+   - Return a list of opposite-gender cats (`Male` ↔ `Female`) belonging to **other owners** (`owner: { $ne: req.userId }`) and excluding any cats the active cat has already swiped on.
 4. **Swiping & Matching:**
+   - Enforce opposite-gender (`Male` ↔ `Female`) and **different-owner** swiping/matching (an owner's cats are never recommended to or matched with another cat of the same owner).
    - Record each swipe (`"like"` or `"pass"`). Prevent duplicate swipes on the same pair of cats.
    - When a `"like"` is mutual, create a `Match` record and return match details to trigger the frontend celebration popup.
 5. **Matches List:**

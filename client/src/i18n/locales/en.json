@@ -8,6 +8,12 @@
     "en": "English",
     "cat": "Cat"
   },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "switchToDark": "Switch to dark theme",
+    "switchToLight": "Switch to light theme"
+  },
   "common": {
     "loading": "Loading...",
     "saving": "Saving...",
@@ -15,10 +21,24 @@
   },
   "nav": {
     "brand": "🐾 Catinder",
+    "home": "Home",
+    "cats": "My Cats",
     "logout": "Logout (@{username})",
+    "logoutButton": "Logout",
+    "swipingAs": "Swiping as:",
     "swipe": "Swipe 🐾",
     "matches": "Matches ❤️",
-    "myCat": "My Cat 🐱"
+    "myCat": "My Cats 🐱"
+  },
+  "home": {
+    "swipingTab": "Swiping 🐾",
+    "matchesTab": "Matches ❤️"
+  },
+  "logoutPopup": {
+    "title": "Log out?",
+    "message": "Are you sure you want to log out, @{username}?",
+    "confirm": "Log Out",
+    "cancel": "Cancel"
   },
   "auth": {
     "loginTitle": "Welcome Back",
@@ -34,8 +54,8 @@
   "wizard": {
     "pageOf": "Page {current} of {total}",
     "percent": "{percent}%",
-    "back": "← Back",
-    "next": "Next →",
+    "back": "Back",
+    "next": "Next",
     "signUpSubmit": "Sign Up 🐾",
     "createCatSubmit": "Create Cat 🐾",
     "steps": {
@@ -66,6 +86,10 @@
       "lookingFor": {
         "title": "Looking For",
         "subtitle": "What brings your cat to Catinder?"
+      },
+      "expenditure": {
+        "title": "Cat Spenditure",
+        "subtitle": "Slide to show how much you spend on your cat per month."
       },
       "bio": {
         "title": "Cat Bio",
@@ -112,15 +136,36 @@
     "pickGenderFirst": "Pick gender first...",
     "lookingFor": "Looking For",
     "selectLookingFor": "Select goal...",
+    "expenditure": "Spenditure on Cat",
+    "spendZero": "$0 / mo",
+    "spendAmount": "${amount} / mo",
+    "spendMax": "$1,000+ / mo",
+    "spendScaleMin": "$0",
+    "spendScaleMid": "$500",
+    "spendScaleMax": "$1,000+",
     "bio": "Bio",
     "bioWithCount": "Bio ({count}/250)",
     "bioPlaceholder": "Will knock your water glass off the table at 3 AM."
   },
   "profile": {
     "createTitle": "Create Your Cat Profile 🐱",
-    "editTitle": "Edit Your Cat 🐱",
+    "yourCatsTitle": "Your Cats 🐱",
+    "selectCatPrompt": "Select a cat to edit their details or manage them in your roster.",
+    "addNewCatButton": "+ Add New Cat 🐾",
+    "cancelAddCat": "Back to My Cats",
+    "backToRoster": "Back to My Cats",
+    "activeBadge": "Active",
+    "setAsActiveButton": "Set as Active Cat",
+    "editTitle": "Edit {name} 🐱",
     "editSubtitle": "Update your cat's traits or bio anytime.",
     "saveButton": "Save Cat Profile",
+    "removeButton": "Remove Cat",
+    "removePopupTitle": "Remove {name}?",
+    "removePopupMessage": "Are you sure you want to remove {name} from your roster? Their swipes and matches will also be deleted.",
+    "removeConfirm": "Remove",
+    "removeCancel": "Cancel",
+    "removedToast": "{name} was removed from your roster.",
+    "catNotFound": "Cat not found in your roster.",
     "livePreview": "Live Card Preview",
     "createdToast": "Cat profile created! 🐾",
     "savedToast": "Cat profile saved! 🐾"
@@ -132,6 +177,7 @@
     "ageSuffixMax": ", 25+",
     "ageSuffixYears": ", {age}",
     "lookingForLabel": "Looking for:",
+    "expenditureLabel": "Owner spends:",
     "owner": "Human servant: @{username}"
   },
   "swipe": {
@@ -145,6 +191,7 @@
   "matches": {
     "loading": "Fetching purr-fect matches... ❤️",
     "title": "Your Matches ❤️",
+    "titleForCat": "{name}'s Matches ❤️",
     "emptySubtitle": "No mutual purrs yet—keep swiping!",
     "startSwiping": "Start Swiping 🐾",
     "matchedWithOwner": "Matched with @{username}'s cat ❤️",
@@ -163,6 +210,7 @@
     "loadProfileFailed": "Could not load your cat profile.",
     "createCatFailed": "Failed to create cat profile.",
     "saveCatFailed": "Failed to save cat profile.",
+    "deleteCatFailed": "Failed to remove cat from roster.",
     "loadFeedFailed": "Could not load cat feed.",
     "swipeFailed": "Could not save swipe.",
     "loadMatchesFailed": "Could not load matches."

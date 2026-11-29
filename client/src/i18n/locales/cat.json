@@ -8,6 +8,12 @@
     "en": "English",
     "cat": "Meow"
   },
+  "theme": {
+    "light": "Meow",
+    "dark": "Meow",
+    "switchToDark": "Meow",
+    "switchToLight": "Meow"
+  },
   "common": {
     "loading": "Meow...",
     "saving": "Meow...",
@@ -15,10 +21,24 @@
   },
   "nav": {
     "brand": "🐾 Meow",
+    "home": "Meow",
+    "cats": "Meow",
     "logout": "Meow (@{username})",
+    "logoutButton": "Meow",
+    "swipingAs": "Meow:",
     "swipe": "Meow 🐾",
     "matches": "Meow ❤️",
     "myCat": "Meow 🐱"
+  },
+  "home": {
+    "swipingTab": "Meow 🐾",
+    "matchesTab": "Meow ❤️"
+  },
+  "logoutPopup": {
+    "title": "Meow?",
+    "message": "Meow, @{username}?",
+    "confirm": "Meow",
+    "cancel": "Meow"
   },
   "auth": {
     "loginTitle": "Meow",
@@ -34,8 +54,8 @@
   "wizard": {
     "pageOf": "Meow {current} meow {total}",
     "percent": "{percent}%",
-    "back": "← Meow",
-    "next": "Meow →",
+    "back": "Meow",
+    "next": "Meow",
     "signUpSubmit": "Meow 🐾",
     "createCatSubmit": "Meow 🐾",
     "steps": {
@@ -66,6 +86,10 @@
       "lookingFor": {
         "title": "Meow",
         "subtitle": "Meow?"
+      },
+      "expenditure": {
+        "title": "Meow",
+        "subtitle": "Meow."
       },
       "bio": {
         "title": "Meow",
@@ -112,15 +136,36 @@
     "pickGenderFirst": "Meow...",
     "lookingFor": "Meow",
     "selectLookingFor": "Meow...",
+    "expenditure": "Meow",
+    "spendZero": "$0 / meow",
+    "spendAmount": "${amount} / meow",
+    "spendMax": "$1,000+ / meow",
+    "spendScaleMin": "$0",
+    "spendScaleMid": "$500",
+    "spendScaleMax": "$1,000+",
     "bio": "Meow",
     "bioWithCount": "Meow ({count}/250)",
     "bioPlaceholder": "Meow 3 Meow."
   },
   "profile": {
     "createTitle": "Meow 🐱",
-    "editTitle": "Meow 🐱",
+    "yourCatsTitle": "Meow 🐱",
+    "selectCatPrompt": "Meow.",
+    "addNewCatButton": "+ Meow 🐾",
+    "cancelAddCat": "Meow",
+    "backToRoster": "Meow",
+    "activeBadge": "Meow",
+    "setAsActiveButton": "Meow",
+    "editTitle": "Meow {name} 🐱",
     "editSubtitle": "Meow.",
     "saveButton": "Meow",
+    "removeButton": "Meow",
+    "removePopupTitle": "Meow {name}?",
+    "removePopupMessage": "Meow {name}? Meow.",
+    "removeConfirm": "Meow",
+    "removeCancel": "Meow",
+    "removedToast": "{name} meow.",
+    "catNotFound": "Meow.",
     "livePreview": "Meow",
     "createdToast": "Meow! 🐾",
     "savedToast": "Meow! 🐾"
@@ -132,6 +177,7 @@
     "ageSuffixMax": ", 25+",
     "ageSuffixYears": ", {age}",
     "lookingForLabel": "Meow:",
+    "expenditureLabel": "Meow:",
     "owner": "Meow: @{username}"
   },
   "swipe": {
@@ -145,6 +191,7 @@
   "matches": {
     "loading": "Meow... ❤️",
     "title": "Meow ❤️",
+    "titleForCat": "{name} Meow ❤️",
     "emptySubtitle": "Meow—meow!",
     "startSwiping": "Meow 🐾",
     "matchedWithOwner": "Meow @{username} meow ❤️",
@@ -163,6 +210,7 @@
     "loadProfileFailed": "Meow.",
     "createCatFailed": "Meow.",
     "saveCatFailed": "Meow.",
+    "deleteCatFailed": "Meow.",
     "loadFeedFailed": "Meow.",
     "swipeFailed": "Meow.",
     "loadMatchesFailed": "Meow."
