@@ -6,71 +6,93 @@ import LanguageSwitcher from './LanguageSwitcher';
 import LogoutButton from './LogoutButton';
 import ThemeToggle from './ThemeToggle';
 
-const REVEAL_ZONE_PX = 76;
-const HIDE_ZONE_PX = 105;
-const HIDE_DELAY_MS = 260;
+const REVEAL_TOP_PX = 56;
+const ACTIVE_BUFFER_PX = 16;
 
 export default function Navbar() {
   const { user } = useAuth();
   const { t } = useLanguage();
   const location = useLocation();
 
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(false);
+  const visibleRef = useRef(false);
   const barRef = useRef(null);
-  const hoveringBarRef = useRef(false);
-  const hideTimerRef = useRef(null);
+  const mouseRef = useRef({ x: -1, y: 9999, insideWindow: false });
 
-  // Briefly reveal navbar on initial login, then auto-hide until cursor nears top
+  // Track live mouse coordinates across the entire window at all times
   useEffect(() => {
-    if (!user) return undefined;
+    function updatePosition(e) {
+      mouseRef.current = {
+        x: e.clientX,
+        y: e.clientY,
+        insideWindow: true,
+      };
+    }
 
-    const initialTimer = setTimeout(() => {
-      const hasOpenMenu = Boolean(
-        barRef.current?.querySelector('[aria-expanded="true"]')
-      );
-      if (!hoveringBarRef.current && !hasOpenMenu) {
-        setVisible(false);
-      }
-    }, 1400);
-
-    return () => clearTimeout(initialTimer);
-  }, [user]);
-
-  useEffect(() => {
-    if (!user) return undefined;
-
-    function clearHideTimer() {
-      if (hideTimerRef.current) {
-        clearTimeout(hideTimerRef.current);
-        hideTimerRef.current = null;
+    function handleWindowLeave(e) {
+      if (!e.relatedTarget) {
+        mouseRef.current = {
+          ...mouseRef.current,
+          insideWindow: false,
+        };
       }
     }
 
-    function scheduleHide() {
-      clearHideTimer();
-      hideTimerRef.current = setTimeout(() => {
-        const hasOpenMenu = Boolean(
-          barRef.current?.querySelector('[aria-expanded="true"]')
-        );
-        if (!hoveringBarRef.current && !hasOpenMenu) {
-          setVisible(false);
-        }
-      }, HIDE_DELAY_MS);
-    }
+    window.addEventListener('pointermove', updatePosition, { passive: true });
+    window.addEventListener('mousemove', updatePosition, { passive: true });
+    window.addEventListener('mouseover', updatePosition, { passive: true });
+    document.addEventListener('mouseout', handleWindowLeave, { passive: true });
 
-    function handleMouseMove(e) {
-      if (e.clientY <= REVEAL_ZONE_PX || hoveringBarRef.current) {
-        clearHideTimer();
-        setVisible(true);
-      } else if (e.clientY > HIDE_ZONE_PX) {
-        scheduleHide();
-      }
-    }
-
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      clearHideTimer();
+      window.removeEventListener('pointermove', updatePosition);
+      window.removeEventListener('mousemove', updatePosition);
+      window.removeEventListener('mouseover', updatePosition);
+      document.removeEventListener('mouseout', handleWindowLeave);
+    };
+  }, []);
+
+  // Continuously check mouse position on every animation frame for instant accuracy
+  useEffect(() => {
+    if (!user) return undefined;
+
+    let rafId = null;
+
+    function checkHoverPosition() {
+      const barEl = barRef.current;
+      const hasOpenPopover = Boolean(
+        barEl?.querySelector('[aria-expanded="true"]')
+      );
+
+      let nextVisible = false;
+
+      if (hasOpenPopover) {
+        nextVisible = true;
+      } else if (mouseRef.current.insideWindow) {
+        const { y } = mouseRef.current;
+
+        if (visibleRef.current && barEl) {
+          const rect = barEl.getBoundingClientRect();
+          const activeBottom = Math.max(REVEAL_TOP_PX, rect.bottom) + ACTIVE_BUFFER_PX;
+          nextVisible = y >= 0 && y <= activeBottom;
+        } else {
+          nextVisible = y >= 0 && y <= REVEAL_TOP_PX;
+        }
+      }
+
+      if (nextVisible !== visibleRef.current) {
+        visibleRef.current = nextVisible;
+        setVisible(nextVisible);
+      }
+
+      rafId = window.requestAnimationFrame(checkHoverPosition);
+    }
+
+    rafId = window.requestAnimationFrame(checkHoverPosition);
+
+    return () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
     };
   }, [user]);
 
@@ -95,17 +117,6 @@ export default function Navbar() {
       <header
         ref={barRef}
         className={`auto-navbar${visible ? ' is-visible' : ''}`}
-        onMouseEnter={() => {
-          hoveringBarRef.current = true;
-          if (hideTimerRef.current) {
-            clearTimeout(hideTimerRef.current);
-            hideTimerRef.current = null;
-          }
-          setVisible(true);
-        }}
-        onMouseLeave={() => {
-          hoveringBarRef.current = false;
-        }}
       >
         <div className="auto-navbar-inner">
           <nav className="navbar-links">
