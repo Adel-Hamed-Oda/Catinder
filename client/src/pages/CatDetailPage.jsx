@@ -1,3 +1,4 @@
+import { ArrowLeft } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
@@ -35,8 +36,8 @@ function CatDetailEditor({ cat }) {
         const keepVibe = allowedForGender.includes(prev.vibe) ? prev.vibe : '';
         return { ...prev, gender: value, vibe: keepVibe };
       }
-      if (name === 'age') {
-        return { ...prev, age: Number(value) };
+      if (name === 'age' || name === 'expenditure') {
+        return { ...prev, [name]: Number(value) };
       }
       return { ...prev, [name]: value };
     });
@@ -50,6 +51,7 @@ function CatDetailEditor({ cat }) {
         ...form,
         name: form.name.trim(),
         age: Number(form.age),
+        expenditure: Number(form.expenditure),
       });
       toast.success(t('profile.savedToast'));
     } catch (err) {
@@ -76,16 +78,13 @@ function CatDetailEditor({ cat }) {
   return (
     <section className="panel cat-detail-panel">
       <div className="cat-detail-topbar">
-        <Link to="/cats" className="btn btn-secondary btn-compact">
-          {t('profile.backToRoster')}
+        <Link to="/cats" className="btn btn-secondary btn-compact btn-with-icon">
+          <ArrowLeft size={17} strokeWidth={2.8} aria-hidden="true" />
+          <span>{t('profile.backToRoster')}</span>
         </Link>
 
         <div className="cat-detail-topbar-actions">
-          {isActive ? (
-            <span className="active-status-pill">
-              {t('profile.currentlyActive')}
-            </span>
-          ) : (
+          {!isActive && (
             <button
               type="button"
               className="btn btn-secondary btn-compact"
@@ -155,8 +154,9 @@ export default function CatDetailPage() {
     return (
       <section className="panel empty-state">
         <p>{t('profile.catNotFound')}</p>
-        <Link to="/cats" className="btn btn-primary empty-cta">
-          {t('profile.backToRoster')}
+        <Link to="/cats" className="btn btn-primary empty-cta btn-with-icon">
+          <ArrowLeft size={17} strokeWidth={2.8} aria-hidden="true" />
+          <span>{t('profile.backToRoster')}</span>
         </Link>
       </section>
     );

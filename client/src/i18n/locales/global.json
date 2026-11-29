@@ -54,8 +54,8 @@
   "wizard": {
     "pageOf": "Page {current} of {total}",
     "percent": "{percent}%",
-    "back": "← Back",
-    "next": "Next →",
+    "back": "Back",
+    "next": "Next",
     "signUpSubmit": "Sign Up 🐾",
     "createCatSubmit": "Create Cat 🐾",
     "steps": {
@@ -86,6 +86,10 @@
       "lookingFor": {
         "title": "Looking For",
         "subtitle": "What brings your cat to Catinder?"
+      },
+      "expenditure": {
+        "title": "Cat Spenditure",
+        "subtitle": "Slide to show how much you spend on your cat per month."
       },
       "bio": {
         "title": "Cat Bio",
@@ -132,6 +136,13 @@
     "pickGenderFirst": "Pick gender first...",
     "lookingFor": "Looking For",
     "selectLookingFor": "Select goal...",
+    "expenditure": "Spenditure on Cat",
+    "spendZero": "$0 / mo",
+    "spendAmount": "${amount} / mo",
+    "spendMax": "$1,000+ / mo",
+    "spendScaleMin": "$0",
+    "spendScaleMid": "$500",
+    "spendScaleMax": "$1,000+",
     "bio": "Bio",
     "bioWithCount": "Bio ({count}/250)",
     "bioPlaceholder": "Will knock your water glass off the table at 3 AM."
@@ -141,15 +152,14 @@
     "yourCatsTitle": "Your Cats 🐱",
     "selectCatPrompt": "Select a cat to edit their details or manage them in your roster.",
     "addNewCatButton": "+ Add New Cat 🐾",
-    "cancelAddCat": "← Back to My Cats",
-    "backToRoster": "← Back to My Cats",
+    "cancelAddCat": "Back to My Cats",
+    "backToRoster": "Back to My Cats",
     "activeBadge": "Active",
     "setAsActiveButton": "Set as Active Cat",
-    "currentlyActive": "Active Swiping Cat ✓",
     "editTitle": "Edit {name} 🐱",
     "editSubtitle": "Update your cat's traits or bio anytime.",
     "saveButton": "Save Cat Profile",
-    "removeButton": "Remove from Roster",
+    "removeButton": "Remove Cat",
     "removePopupTitle": "Remove {name}?",
     "removePopupMessage": "Are you sure you want to remove {name} from your roster? Their swipes and matches will also be deleted.",
     "removeConfirm": "Remove",
@@ -167,6 +177,7 @@
     "ageSuffixMax": ", 25+",
     "ageSuffixYears": ", {age}",
     "lookingForLabel": "Looking for:",
+    "expenditureLabel": "Owner spends:",
     "owner": "Human servant: @{username}"
   },
   "swipe": {

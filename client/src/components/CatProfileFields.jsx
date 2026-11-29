@@ -5,6 +5,7 @@ import {
   PERSONALITIES_BY_GENDER,
   SPECIES_OPTIONS,
   formatAgeLabel,
+  formatExpenditureLabel,
 } from '../constants/catOptions';
 import { useLanguage } from '../i18n/useLanguage';
 
@@ -138,6 +139,30 @@ export default function CatProfileFields({ form, onChange }) {
           ))}
         </select>
       </label>
+
+      <div className="age-slider-group">
+        <div className="age-slider-header">
+          <span>{t('fields.expenditure')}</span>
+          <span className="age-value-pill">
+            {formatExpenditureLabel(form.expenditure, t)}
+          </span>
+        </div>
+        <input
+          name="expenditure"
+          type="range"
+          min="0"
+          max="1000"
+          step="10"
+          value={form.expenditure}
+          onChange={onChange}
+          className="age-slider"
+        />
+        <div className="age-slider-scale">
+          <span>{t('fields.spendScaleMin')}</span>
+          <span>{t('fields.spendScaleMid')}</span>
+          <span>{t('fields.spendScaleMax')}</span>
+        </div>
+      </div>
 
       <label>
         {t('fields.bio')}

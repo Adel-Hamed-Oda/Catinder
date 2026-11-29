@@ -54,8 +54,8 @@
   "wizard": {
     "pageOf": "Meow {current} meow {total}",
     "percent": "{percent}%",
-    "back": "← Meow",
-    "next": "Meow →",
+    "back": "Meow",
+    "next": "Meow",
     "signUpSubmit": "Meow 🐾",
     "createCatSubmit": "Meow 🐾",
     "steps": {
@@ -86,6 +86,10 @@
       "lookingFor": {
         "title": "Meow",
         "subtitle": "Meow?"
+      },
+      "expenditure": {
+        "title": "Meow",
+        "subtitle": "Meow."
       },
       "bio": {
         "title": "Meow",
@@ -132,6 +136,13 @@
     "pickGenderFirst": "Meow...",
     "lookingFor": "Meow",
     "selectLookingFor": "Meow...",
+    "expenditure": "Meow",
+    "spendZero": "$0 / meow",
+    "spendAmount": "${amount} / meow",
+    "spendMax": "$1,000+ / meow",
+    "spendScaleMin": "$0",
+    "spendScaleMid": "$500",
+    "spendScaleMax": "$1,000+",
     "bio": "Meow",
     "bioWithCount": "Meow ({count}/250)",
     "bioPlaceholder": "Meow 3 Meow."
@@ -141,11 +152,10 @@
     "yourCatsTitle": "Meow 🐱",
     "selectCatPrompt": "Meow.",
     "addNewCatButton": "+ Meow 🐾",
-    "cancelAddCat": "← Meow",
-    "backToRoster": "← Meow",
+    "cancelAddCat": "Meow",
+    "backToRoster": "Meow",
     "activeBadge": "Meow",
     "setAsActiveButton": "Meow",
-    "currentlyActive": "Meow ✓",
     "editTitle": "Meow {name} 🐱",
     "editSubtitle": "Meow.",
     "saveButton": "Meow",
@@ -167,6 +177,7 @@
     "ageSuffixMax": ", 25+",
     "ageSuffixYears": ", {age}",
     "lookingForLabel": "Meow:",
+    "expenditureLabel": "Meow:",
     "owner": "Meow: @{username}"
   },
   "swipe": {

@@ -58,6 +58,13 @@ export function formatAgeLabel(age, t) {
   return t('fields.ageYears', { age: num });
 }
 
+export function formatExpenditureLabel(amount, t) {
+  const num = Number(amount);
+  if (Number.isNaN(num) || num <= 0) return t('fields.spendZero');
+  if (num >= 1000) return t('fields.spendMax');
+  return t('fields.spendAmount', { amount: num });
+}
+
 export function createInitialCatForm(cat = null) {
   return {
     name: cat?.name || '',
@@ -67,6 +74,10 @@ export function createInitialCatForm(cat = null) {
     domestication: cat?.domestication || '',
     vibe: cat?.vibe || '',
     lookingFor: cat?.lookingFor || '',
+    expenditure:
+      cat?.expenditure !== undefined && cat?.expenditure !== null
+        ? Number(cat.expenditure)
+        : 50,
     bio: cat?.bio || '',
   };
 }

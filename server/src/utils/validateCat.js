@@ -10,6 +10,10 @@ function validateAndParseCatPayload(body = {}) {
   const vibe = typeof body.vibe === 'string' ? body.vibe.trim() : '';
   const lookingFor =
     typeof body.lookingFor === 'string' ? body.lookingFor.trim() : '';
+  const expenditure =
+    body.expenditure === undefined || body.expenditure === ''
+      ? 50
+      : Number(body.expenditure);
   const bio = typeof body.bio === 'string' ? body.bio.trim() : '';
   const imageUrl = typeof body.imageUrl === 'string' ? body.imageUrl.trim() : '';
 
@@ -47,6 +51,12 @@ function validateAndParseCatPayload(body = {}) {
     return { error: 'Please select what your cat is looking for.' };
   }
 
+  if (Number.isNaN(expenditure) || expenditure < 0 || expenditure > 1000) {
+    return {
+      error: 'Please select a valid cat spenditure amount ($0 to $1,000).',
+    };
+  }
+
   if (imageUrl && !/^https?:\/\/.+/i.test(imageUrl)) {
     return { error: 'Invalid photo URL.' };
   }
@@ -60,6 +70,7 @@ function validateAndParseCatPayload(body = {}) {
       domestication,
       vibe,
       lookingFor,
+      expenditure,
       bio,
       imageUrl,
     },

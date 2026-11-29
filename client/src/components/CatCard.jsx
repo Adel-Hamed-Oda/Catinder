@@ -1,3 +1,4 @@
+import { formatExpenditureLabel } from '../constants/catOptions';
 import { useLanguage } from '../i18n/useLanguage';
 
 function formatAgeSuffix(age, t) {
@@ -19,6 +20,9 @@ export default function CatCard({ cat, fadeDetails = false }) {
     cat.gender ? t(`options.gender.${cat.gender}`) : null,
     cat.domestication ? t(`options.domestication.${cat.domestication}`) : null,
   ].filter(Boolean);
+
+  const hasExpenditure =
+    cat.expenditure !== undefined && cat.expenditure !== null && cat.expenditure !== '';
 
   return (
     <article className={`cat-card${fadeDetails ? ' cat-card-fade-details' : ''}`}>
@@ -61,12 +65,21 @@ export default function CatCard({ cat, fadeDetails = false }) {
           </div>
         )}
 
-        {cat.lookingFor && (
-          <p className="cat-looking-for cat-detail-fade-3">
-            <strong>{t('card.lookingForLabel')}</strong>{' '}
-            {t(`options.lookingFor.${cat.lookingFor}`)}
-          </p>
-        )}
+        <div className="cat-highlights cat-detail-fade-3">
+          {cat.lookingFor && (
+            <p className="cat-looking-for">
+              <strong>{t('card.lookingForLabel')}</strong>{' '}
+              {t(`options.lookingFor.${cat.lookingFor}`)}
+            </p>
+          )}
+
+          {hasExpenditure && (
+            <p className="cat-expenditure">
+              <strong>{t('card.expenditureLabel')}</strong>{' '}
+              {formatExpenditureLabel(cat.expenditure, t)}
+            </p>
+          )}
+        </div>
 
         {cat.bio && <p className="cat-card-bio cat-detail-fade-4">{cat.bio}</p>}
 

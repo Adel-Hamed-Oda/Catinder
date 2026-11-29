@@ -17,6 +17,7 @@ const DEMO_CATS = [
     domestication: 'Domesticated (Indoor)',
     vibe: 'giga-cat',
     lookingFor: 'Partner in Crime',
+    expenditure: 120,
     bio: 'Will knock your water glass off the table at 3 AM and stare directly into your soul.',
   },
   {
@@ -28,6 +29,7 @@ const DEMO_CATS = [
     domestication: 'Domesticated (Indoor)',
     vibe: 'housecat',
     lookingFor: 'yearning for yarn',
+    expenditure: 90,
     bio: 'Sir Whiskers is my chaotic roommate. I prefer sunny windowsills and polite company.',
   },
   {
@@ -39,6 +41,7 @@ const DEMO_CATS = [
     domestication: 'Domesticated (Indoor)',
     vibe: 'salmon baby',
     lookingFor: 'Someone with Extra Tuna',
+    expenditure: 480,
     bio: 'Looking for someone who respects my 18-hour nap schedule and serves wet food on time.',
   },
   {
@@ -50,6 +53,7 @@ const DEMO_CATS = [
     domestication: 'Domesticated (Indoor/Outdoor)',
     vibe: 'smelly and fat podcast bro',
     lookingFor: 'Nap Buddy',
+    expenditure: 60,
     bio: 'Has 4 microphones on the scratching post and strong opinions on catnip economics.',
   },
   {
@@ -61,6 +65,7 @@ const DEMO_CATS = [
     domestication: 'Wild',
     vibe: 'fur(and)tuna hunter',
     lookingFor: 'Playdates & Zoomies',
+    expenditure: 650,
     bio: 'My ear tufts have their own zip code. Swipe right if you appreciate dramatic hissing.',
   },
   {
@@ -72,6 +77,7 @@ const DEMO_CATS = [
     domestication: 'Semi-Feral (Streetwise)',
     vibe: 'fluffy-digger',
     lookingFor: 'laptop owner',
+    expenditure: 350,
     bio: 'Only swipe right if your human leaves a warm MacBook open on the desk all day.',
   },
   {
@@ -83,6 +89,7 @@ const DEMO_CATS = [
     domestication: 'Wild',
     vibe: 'tuna wife',
     lookingFor: 'Purr-fect Soulmate',
+    expenditure: 950,
     bio: 'Professional tail-biter and mountain climber. My tail doubles as a heated winter scarf.',
   },
   {
@@ -94,6 +101,7 @@ const DEMO_CATS = [
     domestication: 'Wild',
     vibe: 'purredditor',
     lookingFor: '"le box"',
+    expenditure: 20,
     bio: 'The body is round. Spends 14 hours a day moderating r/chonkers from my cave.',
   },
   {
@@ -105,6 +113,7 @@ const DEMO_CATS = [
     domestication: 'Domesticated (Indoor)',
     vibe: 'housecat',
     lookingFor: 'enjoying catnip together',
+    expenditure: 150,
     bio: 'Certified blanket kneader. Will purr like a diesel engine if you scratch my chin.',
   },
 ];
@@ -136,7 +145,6 @@ async function runSeed() {
         { upsert: true, returnDocument: 'after' }
       );
 
-      // Upsert by (owner + name) so an owner like @jamie can own multiple seeded cats
       const cat = await Cat.findOneAndUpdate(
         { owner: user._id, name: demo.name },
         {
@@ -148,6 +156,7 @@ async function runSeed() {
           domestication: demo.domestication,
           vibe: demo.vibe,
           lookingFor: demo.lookingFor,
+          expenditure: demo.expenditure,
           bio: demo.bio,
           imageUrl: '',
         },
@@ -157,7 +166,6 @@ async function runSeed() {
       seededCats.push(cat);
     }
 
-    // Seed a sample mutual match between Sir Whiskers (@jamie, Male) & Princess Toe-Beans (@sam, Female)
     const sirWhiskers = seededCats.find((c) => c.name === 'Sir Whiskers');
     const princessToeBeans = seededCats.find(
       (c) => c.name === 'Princess Toe-Beans'
@@ -191,7 +199,6 @@ async function runSeed() {
       );
     }
 
-    // Have up to 2 opposite-gender demo cats from DIFFERENT owners pre-like non-demo cats
     const demoCatIds = seededCats.map((c) => c._id);
     const otherCats = await Cat.find({ _id: { $nin: demoCatIds } });
 

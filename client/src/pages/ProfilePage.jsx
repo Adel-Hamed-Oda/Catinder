@@ -1,3 +1,4 @@
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
@@ -69,10 +70,11 @@ export default function ProfilePage() {
         ) : (
           <button
             type="button"
-            className="btn btn-secondary btn-compact"
+            className="btn btn-secondary btn-compact btn-with-icon"
             onClick={() => setAddingNew(false)}
           >
-            {t('profile.cancelAddCat')}
+            <ArrowLeft size={17} strokeWidth={2.8} aria-hidden="true" />
+            <span>{t('profile.cancelAddCat')}</span>
           </button>
         )}
       </div>
@@ -96,7 +98,7 @@ export default function ProfilePage() {
                 onClick={() => navigate(`/cats/${cat._id}`)}
               >
                 <div className="cat-roster-main">
-                  <span className="cat-roster-name">🐱 {cat.name}</span>
+                  <span className="cat-roster-name">{cat.name}</span>
                   {isActive && (
                     <span className="cat-tab-badge">
                       {t('profile.activeBadge')}
@@ -111,9 +113,12 @@ export default function ProfilePage() {
                   <span className="trait-pill">
                     {t(`options.gender.${cat.gender}`)}
                   </span>
-                  <span className="cat-roster-arrow" aria-hidden="true">
-                    →
-                  </span>
+                  <ArrowRight
+                    size={20}
+                    strokeWidth={2.8}
+                    className="cat-roster-arrow"
+                    aria-hidden="true"
+                  />
                 </div>
               </button>
             );

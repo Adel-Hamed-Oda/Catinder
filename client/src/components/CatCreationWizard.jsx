@@ -1,3 +1,4 @@
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 import {
@@ -8,6 +9,7 @@ import {
   SPECIES_OPTIONS,
   createInitialCatForm,
   formatAgeLabel,
+  formatExpenditureLabel,
 } from '../constants/catOptions';
 import { useLanguage } from '../i18n/useLanguage';
 
@@ -19,6 +21,7 @@ const CAT_STEP_KEYS = [
   'domestication',
   'vibe',
   'lookingFor',
+  'expenditure',
   'bio',
 ];
 
@@ -52,8 +55,8 @@ export default function CatCreationWizard({
         const keepVibe = allowedForGender.includes(prev.vibe) ? prev.vibe : '';
         return { ...prev, gender: value, vibe: keepVibe };
       }
-      if (name === 'age') {
-        return { ...prev, age: Number(value) };
+      if (name === 'age' || name === 'expenditure') {
+        return { ...prev, [name]: Number(value) };
       }
       return { ...prev, [name]: value };
     });
@@ -74,6 +77,8 @@ export default function CatCreationWizard({
         }
         return true;
       case 'age':
+      case 'expenditure':
+      case 'bio':
         return true;
       case 'species':
         if (!catForm.species) {
@@ -98,8 +103,6 @@ export default function CatCreationWizard({
           toast.error(t('wizard.errors.lookingForRequired'));
           return false;
         }
-        return true;
-      case 'bio':
         return true;
       case 'account':
         if (username.trim().length < 2 || username.trim().length > 30) {
@@ -136,6 +139,7 @@ export default function CatCreationWizard({
         ...catForm,
         name: catForm.name.trim(),
         age: Number(catForm.age),
+        expenditure: Number(catForm.expenditure),
       },
     });
   }
@@ -324,6 +328,32 @@ export default function CatCreationWizard({
             </label>
           )}
 
+          {currentKey === 'expenditure' && (
+            <div className="age-slider-group">
+              <div className="age-slider-header">
+                <span>{t('fields.expenditure')}</span>
+                <span className="age-value-pill">
+                  {formatExpenditureLabel(catForm.expenditure, t)}
+                </span>
+              </div>
+              <input
+                name="expenditure"
+                type="range"
+                min="0"
+                max="1000"
+                step="10"
+                value={catForm.expenditure}
+                onChange={handleCatChange}
+                className="age-slider"
+              />
+              <div className="age-slider-scale">
+                <span>{t('fields.spendScaleMin')}</span>
+                <span>{t('fields.spendScaleMid')}</span>
+                <span>{t('fields.spendScaleMax')}</span>
+              </div>
+            </div>
+          )}
+
           {currentKey === 'bio' && (
             <label>
               {t('fields.bioWithCount', { count: catForm.bio.length })}
@@ -381,26 +411,34 @@ export default function CatCreationWizard({
           {stepIndex > 0 && (
             <button
               type="button"
-              className="btn btn-secondary"
+              className="btn btn-secondary btn-with-icon"
               disabled={submitting}
               onClick={() => setStepIndex((idx) => idx - 1)}
             >
-              {t('wizard.back')}
+              <ArrowLeft size={18} strokeWidth={2.8} aria-hidden="true" />
+              <span>{t('wizard.back')}</span>
             </button>
           )}
 
           <button
             type="submit"
-            className="btn btn-primary wizard-next-btn"
+            className="btn btn-primary wizard-next-btn btn-with-icon"
             disabled={submitting}
           >
-            {submitting
-              ? t('common.saving')
-              : isLastStep
-                ? includeAccountStep
+            {submitting ? (
+              <span>{t('common.saving')}</span>
+            ) : isLastStep ? (
+              <span>
+                {includeAccountStep
                   ? t('wizard.signUpSubmit')
-                  : t('wizard.createCatSubmit')
-                : t('wizard.next')}
+                  : t('wizard.createCatSubmit')}
+              </span>
+            ) : (
+              <>
+                <span>{t('wizard.next')}</span>
+                <ArrowRight size={18} strokeWidth={2.8} aria-hidden="true" />
+              </>
+            )}
           </button>
         </div>
       </form>

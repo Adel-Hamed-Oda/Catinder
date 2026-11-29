@@ -84,15 +84,15 @@ body {
 }
 
 .app-shell-authenticated {
-  max-width: 580px;
+  max-width: 652px;
 }
 
 .app-shell-roster {
-  max-width: 720px;
+  max-width: 760px;
 }
 
 .app-shell-wide {
-  max-width: 980px;
+  max-width: 1260px;
 }
 
 /* Background Cat Steps */
@@ -158,10 +158,6 @@ body {
 }
 
 .popup-popover {
-  position: absolute;
-  top: calc(100% + 10px);
-  right: 0;
-  width: 240px;
   background: var(--surface-elevated);
   border: 1px solid var(--border-subtle);
   border-radius: 16px;
@@ -671,29 +667,19 @@ body {
   color: var(--text-faint);
 }
 
-/* Cat Card */
+/* Cat Card — Unified Exact Dimensions Across Swipe View & Live Preview */
 .cat-card {
+  width: 620px;
+  max-width: 100%;
+  min-height: 520px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
   background: var(--surface);
-  border-radius: 22px;
+  border-radius: 24px;
   overflow: hidden;
   box-shadow: var(--shadow-card);
   transition: background-color 0.2s ease;
-}
-
-.app-shell-authenticated .cat-card-banner {
-  height: 220px;
-}
-
-.app-shell-authenticated .cat-card-banner-icon {
-  font-size: 5rem;
-}
-
-.app-shell-authenticated .cat-card-body {
-  padding: 22px 24px;
-}
-
-.app-shell-authenticated .cat-card-header h2 {
-  font-size: 1.55rem;
 }
 
 .cat-card-enter {
@@ -776,13 +762,13 @@ body {
 
 .cat-card-image-wrap {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  height: 275px;
   background: var(--track-bg);
 }
 
 .cat-card-banner {
   width: 100%;
-  height: 150px;
+  height: 275px;
   background: var(--banner-gradient);
   display: flex;
   align-items: center;
@@ -791,7 +777,7 @@ body {
 }
 
 .cat-card-banner-icon {
-  font-size: 4rem;
+  font-size: 5.8rem;
   filter: drop-shadow(0 4px 10px rgba(255, 88, 100, 0.2));
 }
 
@@ -803,7 +789,10 @@ body {
 }
 
 .cat-card-body {
-  padding: 16px;
+  flex: 1;
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
 }
 
 .cat-card-header {
@@ -811,55 +800,65 @@ body {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
 }
 
 .cat-card-header h2 {
   margin: 0;
-  font-size: 1.35rem;
+  font-size: 1.75rem;
   color: var(--text-primary);
 }
 
 .vibe-badge {
   background: var(--accent-soft);
   color: var(--accent-strong);
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  padding: 4px 10px;
+  padding: 5px 12px;
   border-radius: 999px;
 }
 
 .cat-traits {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
+  gap: 8px;
+  margin-top: 12px;
 }
 
 .trait-pill {
   background: var(--surface-muted);
   color: var(--text-label);
-  font-size: 0.76rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  padding: 4px 10px;
+  padding: 5px 12px;
   border-radius: 999px;
 }
 
-.cat-looking-for {
-  margin: 10px 0 0;
-  font-size: 0.85rem;
+.cat-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 14px;
+}
+
+.cat-looking-for,
+.cat-expenditure {
+  margin: 0;
+  font-size: 0.94rem;
   color: var(--accent-strong);
 }
 
 .cat-card-bio {
-  margin: 10px 0 0;
+  margin: 12px 0 0;
+  font-size: 1.02rem;
   color: var(--text-secondary);
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .cat-card-owner {
-  margin: 10px 0 0;
-  font-size: 0.8rem;
+  margin: auto 0 0;
+  padding-top: 14px;
+  font-size: 0.84rem;
   color: var(--text-faint);
 }
 
@@ -885,6 +884,13 @@ body {
   text-decoration: none;
   text-align: center;
   transition: transform 0.1s, opacity 0.15s, background-color 0.2s, color 0.2s;
+}
+
+.btn-with-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
 }
 
 .btn:active {
@@ -1087,9 +1093,9 @@ body {
 }
 
 .cat-roster-arrow {
-  font-weight: 800;
   color: var(--accent);
   margin-left: 4px;
+  flex-shrink: 0;
 }
 
 /* Wide Cat Detail & Edit Page (/cats/:catId) */
@@ -1115,19 +1121,10 @@ body {
   flex-wrap: wrap;
 }
 
-.active-status-pill {
-  background: var(--accent-soft);
-  color: var(--accent-strong);
-  font-size: 0.82rem;
-  font-weight: 700;
-  padding: 8px 14px;
-  border-radius: 999px;
-}
-
 .cat-detail-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.95fr);
-  gap: 28px;
+  grid-template-columns: minmax(340px, 1fr) 620px;
+  gap: 32px;
   align-items: start;
 }
 
@@ -1136,7 +1133,7 @@ body {
   top: 24px;
 }
 
-@media (max-width: 780px) {
+@media (max-width: 1080px) {
   .cat-detail-grid {
     grid-template-columns: 1fr;
   }

@@ -99,6 +99,13 @@ const catSchema = new mongoose.Schema(
       required: true,
       enum: LOOKING_FOR_OPTIONS,
     },
+    expenditure: {
+      type: Number,
+      required: true,
+      min: 0,
+      max: 1000,
+      default: 50,
+    },
     bio: {
       type: String,
       trim: true,
