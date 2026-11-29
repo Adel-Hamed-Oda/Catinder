@@ -1,6 +1,10 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const auth = require('../middleware/auth');
+const {
+  uploadCatImage,
+  deleteUploadedFileIfLocal,
+} = require('../middleware/upload');
 const Cat = require('../models/Cat');
 const Swipe = require('../models/Swipe');
 const Match = require('../models/Match');
@@ -44,11 +48,17 @@ router.get('/me', async (req, res, next) => {
   }
 });
 
-// POST /api/cats (add a new cat for the logged-in owner)
-router.post('/', async (req, res, next) => {
+// POST /api/cats (add a new cat for the logged-in owner, with optional "image" file)
+router.post('/', uploadCatImage.single('image'), async (req, res, next) => {
+  const uploadedPath = req.file ? `/uploads/${req.file.filename}` : '';
+
   try {
-    const parsedCat = validateAndParseCatPayload(req.body);
+    const parsedCat = validateAndParseCatPayload({
+      ...req.body,
+      ...(uploadedPath ? { imageUrl: uploadedPath } : {}),
+    });
     if (parsedCat.error) {
+      if (uploadedPath) deleteUploadedFileIfLocal(uploadedPath);
       return res.status(400).json({ message: parsedCat.error });
     }
 
@@ -60,46 +70,73 @@ router.post('/', async (req, res, next) => {
 
     return res.status(201).json(cat);
   } catch (err) {
+    if (uploadedPath) deleteUploadedFileIfLocal(uploadedPath);
     return next(err);
   }
 });
 
-// PUT /api/cats/:catId (update a specific cat owned by the logged-in user)
-router.put('/:catId', async (req, res, next) => {
+// PUT /api/cats/:catId (update a specific cat owned by the logged-in user, with optional "image" file)
+router.put('/:catId', uploadCatImage.single('image'), async (req, res, next) => {
+  const uploadedPath = req.file ? `/uploads/${req.file.filename}` : '';
+
   try {
     const { catId } = req.params;
-    const parsedCat = validateAndParseCatPayload(req.body);
-    if (parsedCat.error) {
-      return res.status(400).json({ message: parsedCat.error });
-    }
 
     let existingCat = null;
     if (catId === 'me') {
       existingCat = await Cat.findOne({ owner: req.userId }).sort({
         createdAt: 1,
       });
-      if (!existingCat) {
-        const created = await Cat.create({
-          owner: req.userId,
-          ...parsedCat.value,
-        });
-        return res.json(await created.populate('owner', 'username'));
-      }
     } else {
       if (!mongoose.isValidObjectId(catId)) {
+        if (uploadedPath) deleteUploadedFileIfLocal(uploadedPath);
         return res.status(400).json({ message: 'Invalid cat ID.' });
       }
       existingCat = await Cat.findOne({ _id: catId, owner: req.userId });
       if (!existingCat) {
+        if (uploadedPath) deleteUploadedFileIfLocal(uploadedPath);
         return res.status(404).json({ message: 'Cat not found.' });
       }
     }
+
+    const removeImage =
+      req.body.removeImage === 'true' || req.body.removeImage === true;
+
+    let nextImageUrl = existingCat?.imageUrl || '';
+    if (uploadedPath) {
+      nextImageUrl = uploadedPath;
+    } else if (removeImage) {
+      nextImageUrl = '';
+    }
+
+    const parsedCat = validateAndParseCatPayload({
+      ...req.body,
+      imageUrl: nextImageUrl,
+    });
+    if (parsedCat.error) {
+      if (uploadedPath) deleteUploadedFileIfLocal(uploadedPath);
+      return res.status(400).json({ message: parsedCat.error });
+    }
+
+    if (!existingCat) {
+      const created = await Cat.create({
+        owner: req.userId,
+        ...parsedCat.value,
+      });
+      return res.json(await created.populate('owner', 'username'));
+    }
+
+    const previousImageUrl = existingCat.imageUrl;
 
     const updatedCat = await Cat.findByIdAndUpdate(
       existingCat._id,
       { ...parsedCat.value },
       { returnDocument: 'after', runValidators: true }
     ).populate('owner', 'username');
+
+    if (previousImageUrl && previousImageUrl !== updatedCat.imageUrl) {
+      deleteUploadedFileIfLocal(previousImageUrl);
+    }
 
     // If the cat's gender changed, clear old swipes/matches that would now be same-gender
     if (existingCat.gender !== parsedCat.value.gender) {
@@ -113,11 +150,12 @@ router.put('/:catId', async (req, res, next) => {
 
     return res.json(updatedCat);
   } catch (err) {
+    if (uploadedPath) deleteUploadedFileIfLocal(uploadedPath);
     return next(err);
   }
 });
 
-// DELETE /api/cats/:catId (remove a cat from the owner's roster & clean up its swipes/matches)
+// DELETE /api/cats/:catId (remove a cat from the owner's roster & clean up its swipes/matches/photo)
 router.delete('/:catId', async (req, res, next) => {
   try {
     const { catId } = req.params;
@@ -128,6 +166,10 @@ router.delete('/:catId', async (req, res, next) => {
     const cat = await Cat.findOneAndDelete({ _id: catId, owner: req.userId });
     if (!cat) {
       return res.status(404).json({ message: 'Cat not found.' });
+    }
+
+    if (cat.imageUrl) {
+      deleteUploadedFileIfLocal(cat.imageUrl);
     }
 
     await Promise.all([
@@ -160,7 +202,6 @@ router.get('/feed', async (req, res, next) => {
     );
     const excludedIds = [myCat._id, ...existingSwipes.map((s) => s.toCat)];
 
-    // Exclude ALL cats owned by req.userId so same-owner cats are never recommended
     const feed = await Cat.find({
       _id: { $nin: excludedIds },
       owner: { $ne: req.userId },
@@ -212,7 +253,6 @@ router.post('/:targetCatId/swipe', async (req, res, next) => {
       return res.status(404).json({ message: 'Cat not found.' });
     }
 
-    // Never allow swiping or matching with another cat belonging to the same owner
     const targetOwnerId = targetCat.owner?._id || targetCat.owner;
     if (myCat.owner.equals(targetOwnerId)) {
       return res.status(400).json({

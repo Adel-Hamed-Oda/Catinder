@@ -12,6 +12,7 @@ import {
   formatExpenditureLabel,
 } from '../constants/catOptions';
 import { useLanguage } from '../i18n/useLanguage';
+import CatPhotoPicker from './CatPhotoPicker';
 
 const CAT_STEP_KEYS = [
   'name',
@@ -23,6 +24,7 @@ const CAT_STEP_KEYS = [
   'lookingFor',
   'expenditure',
   'bio',
+  'photo',
 ];
 
 export default function CatCreationWizard({
@@ -35,6 +37,7 @@ export default function CatCreationWizard({
 
   const [stepIndex, setStepIndex] = useState(0);
   const [catForm, setCatForm] = useState(() => createInitialCatForm());
+  const [imageFile, setImageFile] = useState(null);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -62,6 +65,16 @@ export default function CatCreationWizard({
     });
   }
 
+  function handleSelectPhoto(file, previewUrl) {
+    setImageFile(file);
+    setCatForm((prev) => ({ ...prev, imageUrl: previewUrl }));
+  }
+
+  function handleRemovePhoto() {
+    setImageFile(null);
+    setCatForm((prev) => ({ ...prev, imageUrl: '' }));
+  }
+
   function validateCurrentStep() {
     switch (currentKey) {
       case 'name':
@@ -79,6 +92,7 @@ export default function CatCreationWizard({
       case 'age':
       case 'expenditure':
       case 'bio':
+      case 'photo':
         return true;
       case 'species':
         if (!catForm.species) {
@@ -135,11 +149,17 @@ export default function CatCreationWizard({
     await onComplete({
       username: username.trim(),
       password,
+      imageFile,
       cat: {
-        ...catForm,
         name: catForm.name.trim(),
+        gender: catForm.gender,
+        species: catForm.species,
         age: Number(catForm.age),
+        domestication: catForm.domestication,
+        vibe: catForm.vibe,
+        lookingFor: catForm.lookingFor,
         expenditure: Number(catForm.expenditure),
+        bio: catForm.bio,
       },
     });
   }
@@ -367,6 +387,15 @@ export default function CatCreationWizard({
                 autoFocus
               />
             </label>
+          )}
+
+          {currentKey === 'photo' && (
+            <CatPhotoPicker
+              imageUrl={catForm.imageUrl}
+              onSelectFile={handleSelectPhoto}
+              onRemovePhoto={handleRemovePhoto}
+              showPreview
+            />
           )}
 
           {currentKey === 'account' && (

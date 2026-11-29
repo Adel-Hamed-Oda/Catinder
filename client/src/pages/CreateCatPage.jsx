@@ -12,10 +12,10 @@ export default function CreateCatPage() {
   const navigate = useNavigate();
   const [saving, setSaving] = useState(false);
 
-  async function handleWizardCreate({ cat }) {
+  async function handleWizardCreate({ cat, imageFile }) {
     setSaving(true);
     try {
-      const created = await addCat(cat);
+      const created = await addCat(cat, imageFile);
       toast.success(t('profile.createdToast'));
       navigate(`/cats/${created._id}`, { replace: true });
     } catch (err) {

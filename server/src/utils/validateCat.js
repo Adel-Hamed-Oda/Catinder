@@ -57,7 +57,11 @@ function validateAndParseCatPayload(body = {}) {
     };
   }
 
-  if (imageUrl && !/^https?:\/\/.+/i.test(imageUrl)) {
+  if (
+    imageUrl &&
+    !/^\/uploads\/[a-zA-Z0-9._-]+$/.test(imageUrl) &&
+    !/^https?:\/\/.+/i.test(imageUrl)
+  ) {
     return { error: 'Invalid photo URL.' };
   }
 

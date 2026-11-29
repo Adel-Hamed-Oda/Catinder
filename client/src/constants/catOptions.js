@@ -83,5 +83,6 @@ export function createInitialCatForm(cat = null) {
         ? Number(cat.expenditure)
         : 50,
     bio: cat?.bio || '',
+    imageUrl: cat?.imageUrl || '',
   };
 }

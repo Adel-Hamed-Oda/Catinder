@@ -18,6 +18,8 @@ function CatDetailEditor({ cat }) {
   const navigate = useNavigate();
 
   const [form, setForm] = useState(() => createInitialCatForm(cat));
+  const [imageFile, setImageFile] = useState(null);
+  const [removeImage, setRemoveImage] = useState(false);
   const [saving, setSaving] = useState(false);
   const [removing, setRemoving] = useState(false);
   const [confirmRemoveOpen, setConfirmRemoveOpen] = useState(false);
@@ -43,16 +45,40 @@ function CatDetailEditor({ cat }) {
     });
   }
 
+  function handleSelectPhoto(file, previewUrl) {
+    setImageFile(file);
+    setRemoveImage(false);
+    setForm((prev) => ({ ...prev, imageUrl: previewUrl }));
+  }
+
+  function handleRemovePhoto() {
+    setImageFile(null);
+    setRemoveImage(true);
+    setForm((prev) => ({ ...prev, imageUrl: '' }));
+  }
+
   async function handleSave(e) {
     e.preventDefault();
     setSaving(true);
     try {
-      await updateCat(cat._id, {
-        ...form,
-        name: form.name.trim(),
-        age: Number(form.age),
-        expenditure: Number(form.expenditure),
-      });
+      const saved = await updateCat(
+        cat._id,
+        {
+          name: form.name.trim(),
+          gender: form.gender,
+          species: form.species,
+          age: Number(form.age),
+          domestication: form.domestication,
+          vibe: form.vibe,
+          lookingFor: form.lookingFor,
+          expenditure: Number(form.expenditure),
+          bio: form.bio,
+        },
+        { imageFile, removeImage }
+      );
+      setImageFile(null);
+      setRemoveImage(false);
+      setForm(createInitialCatForm(saved));
       toast.success(t('profile.savedToast'));
     } catch (err) {
       toast.error(err.message ? err.message : t('errors.saveCatFailed'));
@@ -122,7 +148,12 @@ function CatDetailEditor({ cat }) {
           <p className="subtitle">{t('profile.editSubtitle')}</p>
 
           <form onSubmit={handleSave} className="form-stack">
-            <CatProfileFields form={form} onChange={handleChange} />
+            <CatProfileFields
+              form={form}
+              onChange={handleChange}
+              onSelectPhoto={handleSelectPhoto}
+              onRemovePhoto={handleRemovePhoto}
+            />
 
             <button
               type="submit"

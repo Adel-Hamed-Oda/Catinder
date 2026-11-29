@@ -7,8 +7,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
-    "seed": "node src/seed.js",
-    "reseed": "node src/seed.js --reset"
+    "seed": "node src/seeding/seed.js",
+    "reseed": "node src/seeding/seed.js --reset"
   },
   "keywords": [],
   "author": "",
@@ -20,6 +20,7 @@
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "jsonwebtoken": "^9.0.3",
-    "mongoose": "^9.13.1"
+    "mongoose": "^9.13.1",
+    "multer": "^2.5.0"
   }
 }

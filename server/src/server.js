@@ -1,7 +1,9 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
+const multer = require('multer');
 const connectDB = require('./config/db');
+const { UPLOADS_DIR } = require('./middleware/upload');
 const authRoutes = require('./routes/authRoutes');
 const catRoutes = require('./routes/catRoutes');
 const matchRoutes = require('./routes/matchRoutes');
@@ -18,7 +20,6 @@ const allowedOrigins = [
 app.use(
   cors({
     origin(origin, callback) {
-      // Allow requests with no origin (curl, Postman) or from allowed origins
       if (!origin || allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
@@ -27,6 +28,9 @@ app.use(
   })
 );
 app.use(express.json());
+
+// Serve uploaded & seeded cat images statically
+app.use('/uploads', express.static(UPLOADS_DIR));
 
 // Health check
 app.get('/api/health', (_req, res) => {
@@ -45,6 +49,14 @@ app.use('/api', (_req, res) => {
 
 // Global error handler
 app.use((err, _req, res, _next) => {
+  if (err instanceof multer.MulterError) {
+    if (err.code === 'LIMIT_FILE_SIZE') {
+      return res
+        .status(400)
+        .json({ message: 'Cat photo must be smaller than 8 MB.' });
+    }
+    return res.status(400).json({ message: err.message });
+  }
   if (err.code === 11000) {
     return res.status(409).json({ message: 'Duplicate entry detected.' });
   }

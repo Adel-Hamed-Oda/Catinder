@@ -97,6 +97,10 @@
         "title": "Meow",
         "subtitle": "Meow."
       },
+      "photo": {
+        "title": "Meow",
+        "subtitle": "Meow (meow)."
+      },
       "account": {
         "title": "Meow",
         "subtitle": "Meow."
@@ -147,7 +151,12 @@
     "spendScaleMax": "$1,000+",
     "bio": "Meow",
     "bioWithCount": "Meow ({count}/250)",
-    "bioPlaceholder": "Meow 3 Meow."
+    "bioPlaceholder": "Meow 3 Meow.",
+    "photo": "Meow",
+    "uploadPhoto": "Meow",
+    "changePhoto": "Meow",
+    "removePhoto": "Meow",
+    "photoHint": "Meow (meow 8 Meow)"
   },
   "profile": {
     "createTitle": "Meow 🐱",
@@ -214,6 +223,8 @@
     "createCatFailed": "Meow.",
     "saveCatFailed": "Meow.",
     "deleteCatFailed": "Meow.",
+    "invalidImageType": "Meow.",
+    "imageTooLarge": "Meow 8 Meow.",
     "loadFeedFailed": "Meow.",
     "swipeFailed": "Meow.",
     "loadMatchesFailed": "Meow."

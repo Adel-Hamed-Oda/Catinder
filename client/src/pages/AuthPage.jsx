@@ -29,10 +29,11 @@ export default function AuthPage() {
     username: newUsername,
     password: newPassword,
     cat,
+    imageFile,
   }) {
     setSubmitting(true);
     try {
-      await register(newUsername, newPassword, cat);
+      await register(newUsername, newPassword, cat, imageFile);
     } catch (err) {
       toast.error(err.message ? err.message : t('errors.serverUnreachable'));
     } finally {

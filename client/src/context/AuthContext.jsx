@@ -6,6 +6,27 @@ import { AuthContext } from './useAuth';
 
 const ACTIVE_CAT_STORAGE_KEY = 'catinder_active_cat_id';
 
+function buildCatFormData(catData, imageFile, removeImage = false) {
+  const formData = new FormData();
+  formData.append('name', catData.name ?? '');
+  formData.append('gender', catData.gender ?? '');
+  formData.append('species', catData.species ?? '');
+  formData.append('age', String(catData.age ?? 0));
+  formData.append('domestication', catData.domestication ?? '');
+  formData.append('vibe', catData.vibe ?? '');
+  formData.append('lookingFor', catData.lookingFor ?? '');
+  formData.append('expenditure', String(catData.expenditure ?? 50));
+  formData.append('bio', catData.bio ?? '');
+
+  if (imageFile) {
+    formData.append('image', imageFile);
+  }
+  if (removeImage) {
+    formData.append('removeImage', 'true');
+  }
+  return formData;
+}
+
 export function AuthProvider({ children }) {
   const [token, setToken] = useState(() => localStorage.getItem('catinder_token'));
   const [user, setUser] = useState(() => {
@@ -95,10 +116,21 @@ export function AuthProvider({ children }) {
     setUser(data.user);
   }
 
-  async function register(username, password, catData) {
+  async function register(username, password, catData, imageFile = null) {
+    let body;
+    if (imageFile) {
+      body = new FormData();
+      body.append('username', username);
+      body.append('password', password);
+      body.append('cat', JSON.stringify(catData));
+      body.append('image', imageFile);
+    } else {
+      body = JSON.stringify({ username, password, cat: catData });
+    }
+
     const data = await apiFetch('/auth/register', {
       method: 'POST',
-      body: JSON.stringify({ username, password, cat: catData }),
+      body,
     });
     localStorage.setItem('catinder_token', data.token);
     localStorage.setItem('catinder_user', JSON.stringify(data.user));
@@ -126,20 +158,33 @@ export function AuthProvider({ children }) {
     setLoadingCat(false);
   }
 
-  async function addCat(catData) {
+  async function addCat(catData, imageFile = null) {
+    const body = imageFile
+      ? buildCatFormData(catData, imageFile)
+      : JSON.stringify(catData);
+
     const createdCat = await apiFetch('/cats', {
       method: 'POST',
-      body: JSON.stringify(catData),
+      body,
     });
     setMyCats((prev) => [...prev, createdCat]);
     selectActiveCat(createdCat._id);
     return createdCat;
   }
 
-  async function updateCat(catId, catData) {
+  async function updateCat(
+    catId,
+    catData,
+    { imageFile = null, removeImage = false } = {}
+  ) {
+    const body =
+      imageFile || removeImage
+        ? buildCatFormData(catData, imageFile, removeImage)
+        : JSON.stringify(catData);
+
     const updatedCat = await apiFetch(`/cats/${catId}`, {
       method: 'PUT',
-      body: JSON.stringify(catData),
+      body,
     });
     setMyCats((prev) =>
       prev.map((c) => (c._id === updatedCat._id ? updatedCat : c))
@@ -170,11 +215,11 @@ export function AuthProvider({ children }) {
   const myCat =
     myCats.find((c) => c._id === activeCatId) || myCats[0] || null;
 
-  async function saveMyCat(catData) {
+  async function saveMyCat(catData, imageFile = null) {
     if (myCat) {
-      return updateCat(myCat._id, catData);
+      return updateCat(myCat._id, catData, { imageFile });
     }
-    return addCat(catData);
+    return addCat(catData, imageFile);
   }
 
   return (

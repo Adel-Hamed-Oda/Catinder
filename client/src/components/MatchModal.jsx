@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { resolveImageUrl } from '../api/client';
 import { useLanguage } from '../i18n/useLanguage';
 
 export default function MatchModal({ matchedCat, onClose }) {
@@ -6,13 +7,15 @@ export default function MatchModal({ matchedCat, onClose }) {
 
   if (!matchedCat) return null;
 
+  const resolvedAvatar = resolveImageUrl(matchedCat.imageUrl);
+
   return (
     <div className="modal-backdrop" role="dialog" aria-modal="true">
       <div className="modal-card">
         <div className="modal-emoji">😻</div>
-        {matchedCat.imageUrl && (
+        {resolvedAvatar && (
           <img
-            src={matchedCat.imageUrl}
+            src={resolvedAvatar}
             alt={matchedCat.name}
             className="modal-avatar"
             onError={(e) => {

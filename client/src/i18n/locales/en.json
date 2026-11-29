@@ -97,6 +97,10 @@
         "title": "Cat Bio",
         "subtitle": "Drop a short bio or warning label for potential matches."
       },
+      "photo": {
+        "title": "Cat Photo",
+        "subtitle": "Upload a photo of your cat (optional)."
+      },
       "account": {
         "title": "Create Your Account",
         "subtitle": "Set a username and password to finish signing up."
@@ -147,7 +151,12 @@
     "spendScaleMax": "$1,000+",
     "bio": "Bio",
     "bioWithCount": "Bio ({count}/250)",
-    "bioPlaceholder": "Will knock your water glass off the table at 3 AM."
+    "bioPlaceholder": "Will knock your water glass off the table at 3 AM.",
+    "photo": "Cat Photo",
+    "uploadPhoto": "Upload Photo",
+    "changePhoto": "Change Photo",
+    "removePhoto": "Remove Photo",
+    "photoHint": "JPG, PNG, WEBP, GIF, or AVIF (max 8 MB)"
   },
   "profile": {
     "createTitle": "Create Your Cat Profile 🐱",
@@ -214,6 +223,8 @@
     "createCatFailed": "Failed to create cat profile.",
     "saveCatFailed": "Failed to save cat profile.",
     "deleteCatFailed": "Failed to remove cat from roster.",
+    "invalidImageType": "Please choose a valid image file (JPG, PNG, WEBP, GIF, or AVIF).",
+    "imageTooLarge": "Cat photo must be smaller than 8 MB.",
     "loadFeedFailed": "Could not load cat feed.",
     "swipeFailed": "Could not save swipe.",
     "loadMatchesFailed": "Could not load matches."

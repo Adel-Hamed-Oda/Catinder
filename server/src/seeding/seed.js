@@ -1,11 +1,69 @@
-require("dotenv").config();
+const fs = require("fs");
+const path = require("path");
+require("dotenv").config({ path: path.resolve(__dirname, "../../.env") });
 const bcrypt = require("bcryptjs");
 const mongoose = require("mongoose");
 const connectDB = require("../config/db");
+const { UPLOADS_DIR } = require("../middleware/upload");
 const User = require("../models/User");
 const Cat = require("../models/Cat");
 const Swipe = require("../models/Swipe");
 const Match = require("../models/Match");
+
+const SEED_IMAGES_DIR = path.join(__dirname, "images");
+const IMAGE_EXTENSIONS = new Set([
+  ".jpg",
+  ".jpeg",
+  ".png",
+  ".webp",
+  ".gif",
+  ".avif",
+]);
+
+function shuffle(items) {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function getSeedImageFiles() {
+  if (!fs.existsSync(SEED_IMAGES_DIR)) return [];
+  return fs
+    .readdirSync(SEED_IMAGES_DIR)
+    .filter((file) => IMAGE_EXTENSIONS.has(path.extname(file).toLowerCase()));
+}
+
+function copyRandomSeedImageForCat(seedImageFiles, index, catName) {
+  if (seedImageFiles.length === 0) return "";
+  const chosenFile = seedImageFiles[index % seedImageFiles.length];
+  const ext = path.extname(chosenFile).toLowerCase() || ".jpg";
+  const slug = catName
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  const destFilename = `seed-${slug}-${Date.now()}-${index}${ext}`;
+
+  fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+  fs.copyFileSync(
+    path.join(SEED_IMAGES_DIR, chosenFile),
+    path.join(UPLOADS_DIR, destFilename),
+  );
+
+  return `/uploads/${destFilename}`;
+}
+
+function clearUploadedImages() {
+  if (!fs.existsSync(UPLOADS_DIR)) return;
+  for (const file of fs.readdirSync(UPLOADS_DIR)) {
+    const filePath = path.join(UPLOADS_DIR, file);
+    if (fs.statSync(filePath).isFile()) {
+      fs.unlinkSync(filePath);
+    }
+  }
+}
 
 const DEMO_CATS = [
   {
@@ -132,18 +190,33 @@ async function runSeed() {
         Cat.deleteMany({}),
         User.deleteMany({}),
       ]);
-      console.log("Cleared all existing Users, Cats, Swipes, and Matches.");
+      clearUploadedImages();
+      console.log(
+        "Cleared all existing Users, Cats, Swipes, Matches, and uploaded images.",
+      );
     }
 
+    const shuffledSeedImages = shuffle(getSeedImageFiles());
     const passwordHash = await bcrypt.hash("catnip123", 10);
     const seededCats = [];
 
-    for (const demo of DEMO_CATS) {
+    for (let i = 0; i < DEMO_CATS.length; i += 1) {
+      const demo = DEMO_CATS[i];
       const user = await User.findOneAndUpdate(
         { username: demo.username },
         { $setOnInsert: { username: demo.username, passwordHash } },
         { upsert: true, returnDocument: "after" },
       );
+
+      const existingCat = await Cat.findOne({
+        owner: user._id,
+        name: demo.name,
+      });
+
+      // Keep an existing seeded photo on plain `npm run seed`, or copy a random seed image
+      const imageUrl =
+        existingCat?.imageUrl ||
+        copyRandomSeedImageForCat(shuffledSeedImages, i, demo.name);
 
       const cat = await Cat.findOneAndUpdate(
         { owner: user._id, name: demo.name },
@@ -158,7 +231,7 @@ async function runSeed() {
           lookingFor: demo.lookingFor,
           expenditure: demo.expenditure,
           bio: demo.bio,
-          imageUrl: "",
+          imageUrl,
         },
         { upsert: true, returnDocument: "after", runValidators: true },
       );
@@ -221,7 +294,7 @@ async function runSeed() {
     }
 
     console.log(
-      `${shouldReset ? "Reseeded" : "Seeded"} ${seededCats.length} demo cats! (Demo login password: "catnip123")`,
+      `${shouldReset ? "Reseeded" : "Seeded"} ${seededCats.length} demo cats using ${shuffledSeedImages.length} seed image(s)! (Demo login password: "catnip123")`,
     );
   } catch (err) {
     console.error("Seed failed:", err);

@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { resolveImageUrl } from '../api/client';
 import { formatExpenditureLabel } from '../constants/catOptions';
 import { useLanguage } from '../i18n/useLanguage';
 
@@ -12,8 +14,12 @@ function formatAgeSuffix(age, t) {
 
 export default function CatCard({ cat, fadeDetails = false }) {
   const { t } = useLanguage();
+  const [failedSrc, setFailedSrc] = useState(null);
 
   if (!cat) return null;
+
+  const resolvedImageUrl = resolveImageUrl(cat.imageUrl);
+  const showImage = Boolean(resolvedImageUrl) && failedSrc !== resolvedImageUrl;
 
   const traits = [
     cat.species ? t(`options.species.${cat.species}`) : null,
@@ -26,15 +32,15 @@ export default function CatCard({ cat, fadeDetails = false }) {
 
   return (
     <article className={`cat-card${fadeDetails ? ' cat-card-fade-details' : ''}`}>
-      {cat.imageUrl ? (
+      {showImage ? (
         <div className="cat-card-image-wrap cat-detail-fade-1">
           <img
-            src={cat.imageUrl}
+            src={resolvedImageUrl}
             alt={cat.name ? cat.name : t('card.catAlt')}
             className="cat-card-image"
             draggable={false}
-            onError={(e) => {
-              e.currentTarget.style.display = 'none';
+            onError={() => {
+              setFailedSrc(resolvedImageUrl);
             }}
           />
         </div>

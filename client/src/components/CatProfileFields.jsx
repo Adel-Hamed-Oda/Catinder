@@ -8,13 +8,27 @@ import {
   formatExpenditureLabel,
 } from '../constants/catOptions';
 import { useLanguage } from '../i18n/useLanguage';
+import CatPhotoPicker from './CatPhotoPicker';
 
-export default function CatProfileFields({ form, onChange }) {
+export default function CatProfileFields({
+  form,
+  onChange,
+  onSelectPhoto,
+  onRemovePhoto,
+}) {
   const { t } = useLanguage();
   const personalityOptions = PERSONALITIES_BY_GENDER[form.gender] || [];
 
   return (
     <>
+      {onSelectPhoto && onRemovePhoto && (
+        <CatPhotoPicker
+          imageUrl={form.imageUrl}
+          onSelectFile={onSelectPhoto}
+          onRemovePhoto={onRemovePhoto}
+        />
+      )}
+
       <label>
         {t('fields.catName')}
         <input
