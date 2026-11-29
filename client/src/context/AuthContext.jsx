@@ -147,6 +147,26 @@ export function AuthProvider({ children }) {
     return updatedCat;
   }
 
+  async function deleteCat(catId) {
+    await apiFetch(`/cats/${catId}`, {
+      method: 'DELETE',
+    });
+    setMyCats((prev) => {
+      const remaining = prev.filter((c) => c._id !== catId);
+      setActiveCatId((prevActive) => {
+        if (prevActive !== catId) return prevActive;
+        const nextId = remaining[0]?._id || null;
+        if (nextId) {
+          localStorage.setItem(ACTIVE_CAT_STORAGE_KEY, nextId);
+        } else {
+          localStorage.removeItem(ACTIVE_CAT_STORAGE_KEY);
+        }
+        return nextId;
+      });
+      return remaining;
+    });
+  }
+
   const myCat =
     myCats.find((c) => c._id === activeCatId) || myCats[0] || null;
 
@@ -172,6 +192,7 @@ export function AuthProvider({ children }) {
         logout,
         addCat,
         updateCat,
+        deleteCat,
         saveMyCat,
       }}
     >

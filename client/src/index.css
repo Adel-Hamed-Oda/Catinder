@@ -87,6 +87,14 @@ body {
   max-width: 580px;
 }
 
+.app-shell-roster {
+  max-width: 720px;
+}
+
+.app-shell-wide {
+  max-width: 980px;
+}
+
 /* Background Cat Steps */
 .cat-step-spawner {
   position: fixed;
@@ -898,6 +906,17 @@ body {
   color: var(--text-label);
 }
 
+.btn-danger {
+  background: rgba(225, 29, 72, 0.12);
+  color: var(--accent-strong);
+  border: 1px solid rgba(225, 29, 72, 0.3);
+}
+
+.btn-danger:hover {
+  background: #e11d48;
+  color: #ffffff;
+}
+
 .btn-hiss {
   flex: 1;
   background: var(--surface);
@@ -1006,6 +1025,125 @@ body {
   background: var(--accent-soft);
   border-color: var(--accent);
   color: var(--accent-strong);
+}
+
+.roster-subtitle {
+  margin: 4px 0 0;
+}
+
+/* Horizontal Cat Roster Buttons (/cats) */
+.cat-roster-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.cat-roster-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--border-btn);
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, transform 0.12s, box-shadow 0.15s,
+    background-color 0.15s;
+}
+
+.cat-roster-row:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card);
+}
+
+.cat-roster-row.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.cat-roster-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cat-roster-name {
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.cat-roster-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cat-roster-arrow {
+  font-weight: 800;
+  color: var(--accent);
+  margin-left: 4px;
+}
+
+/* Wide Cat Detail & Edit Page (/cats/:catId) */
+.cat-detail-panel {
+  padding: 24px 28px;
+}
+
+.cat-detail-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.cat-detail-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.active-status-pill {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 999px;
+}
+
+.cat-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.95fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.cat-detail-preview-col {
+  position: sticky;
+  top: 24px;
+}
+
+@media (max-width: 780px) {
+  .cat-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cat-detail-preview-col {
+    position: static;
+  }
 }
 
 .cat-tab-badge {

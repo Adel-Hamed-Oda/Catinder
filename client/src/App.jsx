@@ -1,4 +1,10 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+} from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import CatStepSpawner from './components/CatStepSpawner';
@@ -10,6 +16,7 @@ import { useTheme } from './context/useTheme';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { useLanguage } from './i18n/useLanguage';
 import AuthPage from './pages/AuthPage';
+import CatDetailPage from './pages/CatDetailPage';
 import HomePage from './pages/HomePage';
 import ProfilePage from './pages/ProfilePage';
 
@@ -44,6 +51,7 @@ function AppRoutes() {
         }
       />
       <Route path="/cats" element={<ProfilePage />} />
+      <Route path="/cats/:catId" element={<CatDetailPage />} />
       <Route path="/profile" element={<Navigate to="/cats" replace />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
@@ -54,12 +62,26 @@ function AppShell() {
   const { user } = useAuth();
   const { theme } = useTheme();
   const { t } = useLanguage();
+  const location = useLocation();
+
+  const isWideCatsEditPage =
+    Boolean(user) && /^\/cats\/[^/]+/.test(location.pathname);
+  const isCatsRosterPage = Boolean(user) && location.pathname === '/cats';
+
+  const shellClasses = [
+    'app-shell',
+    user ? 'app-shell-authenticated' : '',
+    isCatsRosterPage ? 'app-shell-roster' : '',
+    isWideCatsEditPage ? 'app-shell-wide' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <>
       <CatStepSpawner />
       <Navbar />
-      <div className={`app-shell${user ? ' app-shell-authenticated' : ''}`}>
+      <div className={shellClasses}>
         <div className="brand-header">
           <span className="brand-logo">{t('nav.brand')}</span>
         </div>

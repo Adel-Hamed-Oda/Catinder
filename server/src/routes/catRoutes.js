@@ -117,6 +117,32 @@ router.put('/:catId', async (req, res, next) => {
   }
 });
 
+// DELETE /api/cats/:catId (remove a cat from the owner's roster & clean up its swipes/matches)
+router.delete('/:catId', async (req, res, next) => {
+  try {
+    const { catId } = req.params;
+    if (!mongoose.isValidObjectId(catId)) {
+      return res.status(400).json({ message: 'Invalid cat ID.' });
+    }
+
+    const cat = await Cat.findOneAndDelete({ _id: catId, owner: req.userId });
+    if (!cat) {
+      return res.status(404).json({ message: 'Cat not found.' });
+    }
+
+    await Promise.all([
+      Swipe.deleteMany({
+        $or: [{ fromCat: cat._id }, { toCat: cat._id }],
+      }),
+      Match.deleteMany({ cats: cat._id }),
+    ]);
+
+    return res.json({ deletedCatId: cat._id });
+  } catch (err) {
+    return next(err);
+  }
+});
+
 // GET /api/cats/feed?catId=... (opposite-gender cats from OTHER owners not swiped on yet)
 router.get('/feed', async (req, res, next) => {
   try {
