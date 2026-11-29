@@ -24,6 +24,8 @@ const DOMESTICATION_TYPES = [
   'Wild',
 ];
 
+const UNISEX_VIBES = ['chonker', 'meowscles'];
+
 const VIBES_BY_GENDER = {
   Male: [
     'purredditor',
@@ -31,16 +33,20 @@ const VIBES_BY_GENDER = {
     'tooner',
     'giga-cat',
     'fur(and)tuna hunter',
+    ...UNISEX_VIBES,
   ],
   Female: [
     'fluffy-digger',
     'salmon baby',
     'tuna wife',
     'housecat',
+    ...UNISEX_VIBES,
   ],
 };
 
-const VIBES = [...VIBES_BY_GENDER.Male, ...VIBES_BY_GENDER.Female];
+const VIBES = Array.from(
+  new Set([...VIBES_BY_GENDER.Male, ...VIBES_BY_GENDER.Female])
+);
 
 const LOOKING_FOR_OPTIONS = [
   'Nap Buddy',

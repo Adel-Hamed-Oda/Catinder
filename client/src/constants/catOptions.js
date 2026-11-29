@@ -22,6 +22,8 @@ export const DOMESTICATION_OPTIONS = [
   'Wild',
 ];
 
+export const UNISEX_PERSONALITIES = ['chonker', 'meowscles'];
+
 export const PERSONALITIES_BY_GENDER = {
   Male: [
     'purredditor',
@@ -29,12 +31,14 @@ export const PERSONALITIES_BY_GENDER = {
     'tooner',
     'giga-cat',
     'fur(and)tuna hunter',
+    ...UNISEX_PERSONALITIES,
   ],
   Female: [
     'fluffy-digger',
     'salmon baby',
     'tuna wife',
     'housecat',
+    ...UNISEX_PERSONALITIES,
   ],
 };
 

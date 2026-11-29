@@ -1,91 +1,32 @@
-import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { toast } from 'react-toastify';
-import CatCreationWizard from '../components/CatCreationWizard';
+import { ArrowRight } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
 import { formatAgeLabel } from '../constants/catOptions';
 import { useAuth } from '../context/useAuth';
 import { useLanguage } from '../i18n/useLanguage';
 
 export default function ProfilePage() {
-  const { myCats, myCat, addCat } = useAuth();
+  const { myCats, myCat } = useAuth();
   const { t } = useLanguage();
   const navigate = useNavigate();
-
-  const [addingNew, setAddingNew] = useState(false);
-  const [saving, setSaving] = useState(false);
-
-  async function handleWizardCreate({ cat }) {
-    const wasFirstCat = myCats.length === 0;
-    setSaving(true);
-    try {
-      const created = await addCat(cat);
-      toast.success(t('profile.createdToast'));
-      setAddingNew(false);
-      if (wasFirstCat) {
-        navigate('/');
-      } else {
-        navigate(`/cats/${created._id}`);
-      }
-    } catch (err) {
-      toast.error(err.message ? err.message : t('errors.createCatFailed'));
-    } finally {
-      setSaving(false);
-    }
-  }
-
-  if (myCats.length === 0) {
-    return (
-      <section className="panel">
-        <h1>{t('profile.createTitle')}</h1>
-        <CatCreationWizard
-          includeAccountStep={false}
-          submitting={saving}
-          onComplete={handleWizardCreate}
-        />
-      </section>
-    );
-  }
 
   return (
     <section className="panel">
       <div className="my-cats-header">
         <div>
           <h1>{t('profile.yourCatsTitle')}</h1>
-          {!addingNew && (
-            <p className="subtitle roster-subtitle">
-              {t('profile.selectCatPrompt')}
-            </p>
-          )}
+          <p className="subtitle roster-subtitle">
+            {myCats.length > 0
+              ? t('profile.selectCatPrompt')
+              : t('profile.emptyRoster')}
+          </p>
         </div>
 
-        {!addingNew ? (
-          <button
-            type="button"
-            className="btn btn-primary btn-compact"
-            onClick={() => setAddingNew(true)}
-          >
-            {t('profile.addNewCatButton')}
-          </button>
-        ) : (
-          <button
-            type="button"
-            className="btn btn-secondary btn-compact btn-with-icon"
-            onClick={() => setAddingNew(false)}
-          >
-            <ArrowLeft size={17} strokeWidth={2.8} aria-hidden="true" />
-            <span>{t('profile.cancelAddCat')}</span>
-          </button>
-        )}
+        <Link to="/cats/new" className="btn btn-primary btn-compact">
+          {t('profile.addNewCatButton')}
+        </Link>
       </div>
 
-      {addingNew ? (
-        <CatCreationWizard
-          includeAccountStep={false}
-          submitting={saving}
-          onComplete={handleWizardCreate}
-        />
-      ) : (
+      {myCats.length > 0 && (
         <div className="cat-roster-list">
           {myCats.map((cat) => {
             const isActive = myCat?._id === cat._id;

@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { useAuth } from '../context/useAuth';
 import { useLanguage } from '../i18n/useLanguage';
 import MatchesPage from './MatchesPage';
@@ -7,8 +7,6 @@ import SwipePage from './SwipePage';
 export default function HomePage({ tab = 'swiping' }) {
   const { myCats, myCat, selectActiveCat } = useAuth();
   const { t } = useLanguage();
-
-  if (!myCat) return null;
 
   return (
     <div className="home-view">
@@ -29,7 +27,7 @@ export default function HomePage({ tab = 'swiping' }) {
           </NavLink>
         </div>
 
-        {myCats.length > 1 && (
+        {myCats.length > 1 && myCat && (
           <label className="active-cat-switcher">
             <span>{t('nav.swipingAs')}</span>
             <select
@@ -47,7 +45,16 @@ export default function HomePage({ tab = 'swiping' }) {
         )}
       </div>
 
-      {tab === 'matches' ? (
+      {!myCat ? (
+        <div className="empty-state">
+          <p className="empty-emoji">🐱</p>
+          <h2>{t('home.noCatsTitle')}</h2>
+          <p>{t('home.noCatsSubtitle')}</p>
+          <Link to="/cats/new" className="btn btn-primary empty-cta">
+            {t('profile.addNewCatButton')}
+          </Link>
+        </div>
+      ) : tab === 'matches' ? (
         <MatchesPage key={myCat._id} />
       ) : (
         <SwipePage key={myCat._id} />

@@ -32,7 +32,9 @@
   },
   "home": {
     "swipingTab": "Meow 🐾",
-    "matchesTab": "Meow ❤️"
+    "matchesTab": "Meow ❤️",
+    "noCatsTitle": "Meow!",
+    "noCatsSubtitle": "Meow."
   },
   "logoutPopup": {
     "title": "Meow?",
@@ -150,6 +152,7 @@
   "profile": {
     "createTitle": "Meow 🐱",
     "yourCatsTitle": "Meow 🐱",
+    "emptyRoster": "Meow.",
     "selectCatPrompt": "Meow.",
     "addNewCatButton": "+ Meow 🐾",
     "cancelAddCat": "Meow",
@@ -249,7 +252,9 @@
       "fluffy-digger": "meow",
       "salmon baby": "meow",
       "tuna wife": "meow",
-      "housecat": "meow"
+      "housecat": "meow",
+      "chonker": "meow",
+      "meowscles": "meow"
     },
     "lookingFor": {
       "Nap Buddy": "Meow",

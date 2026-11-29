@@ -32,7 +32,9 @@
   },
   "home": {
     "swipingTab": "Swiping 🐾",
-    "matchesTab": "Matches ❤️"
+    "matchesTab": "Matches ❤️",
+    "noCatsTitle": "No cats in your roster yet!",
+    "noCatsSubtitle": "Add a cat in My Cats whenever you're ready to start swiping."
   },
   "logoutPopup": {
     "title": "Log out?",
@@ -150,6 +152,7 @@
   "profile": {
     "createTitle": "Create Your Cat Profile 🐱",
     "yourCatsTitle": "Your Cats 🐱",
+    "emptyRoster": "You don't have any cats in your roster yet.",
     "selectCatPrompt": "Select a cat to edit their details or manage them in your roster.",
     "addNewCatButton": "+ Add New Cat 🐾",
     "cancelAddCat": "Back to My Cats",
@@ -249,7 +252,9 @@
       "fluffy-digger": "fluffy-digger",
       "salmon baby": "salmon baby",
       "tuna wife": "tuna wife",
-      "housecat": "housecat"
+      "housecat": "housecat",
+      "chonker": "chonker",
+      "meowscles": "meowscles"
     },
     "lookingFor": {
       "Nap Buddy": "Nap Buddy",

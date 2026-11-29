@@ -17,11 +17,12 @@ import { LanguageProvider } from './i18n/LanguageContext';
 import { useLanguage } from './i18n/useLanguage';
 import AuthPage from './pages/AuthPage';
 import CatDetailPage from './pages/CatDetailPage';
+import CreateCatPage from './pages/CreateCatPage';
 import HomePage from './pages/HomePage';
 import ProfilePage from './pages/ProfilePage';
 
 function AppRoutes() {
-  const { user, myCat, loadingCat } = useAuth();
+  const { user, loadingCat } = useAuth();
   const { t } = useLanguage();
 
   if (loadingCat) {
@@ -38,19 +39,10 @@ function AppRoutes() {
 
   return (
     <Routes>
-      <Route
-        path="/"
-        element={
-          myCat ? <HomePage tab="swiping" /> : <Navigate to="/cats" replace />
-        }
-      />
-      <Route
-        path="/matches"
-        element={
-          myCat ? <HomePage tab="matches" /> : <Navigate to="/cats" replace />
-        }
-      />
+      <Route path="/" element={<HomePage tab="swiping" />} />
+      <Route path="/matches" element={<HomePage tab="matches" />} />
       <Route path="/cats" element={<ProfilePage />} />
+      <Route path="/cats/new" element={<CreateCatPage />} />
       <Route path="/cats/:catId" element={<CatDetailPage />} />
       <Route path="/profile" element={<Navigate to="/cats" replace />} />
       <Route path="*" element={<Navigate to="/" replace />} />
@@ -65,7 +57,9 @@ function AppShell() {
   const location = useLocation();
 
   const isWideCatsEditPage =
-    Boolean(user) && /^\/cats\/[^/]+/.test(location.pathname);
+    Boolean(user) &&
+    /^\/cats\/[^/]+/.test(location.pathname) &&
+    location.pathname !== '/cats/new';
   const isCatsRosterPage = Boolean(user) && location.pathname === '/cats';
 
   const shellClasses = [
