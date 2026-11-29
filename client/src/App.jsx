@@ -3,6 +3,7 @@ import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import CatStepSpawner from './components/CatStepSpawner';
 import LanguageSwitcher from './components/LanguageSwitcher';
+import LogoutButton from './components/LogoutButton';
 import Navbar from './components/Navbar';
 import { AuthProvider } from './context/AuthContext';
 import { useAuth } from './context/useAuth';
@@ -67,7 +68,10 @@ export default function App() {
       <LanguageProvider>
         <AuthProvider>
           <CatStepSpawner />
-          <LanguageSwitcher />
+          <div className="top-right-controls">
+            <LogoutButton />
+            <LanguageSwitcher />
+          </div>
           <AppShell />
           <ToastContainer
             position="top-right"

@@ -16,9 +16,16 @@
   "nav": {
     "brand": "🐾 Meow",
     "logout": "Meow (@{username})",
+    "logoutButton": "Meow",
     "swipe": "Meow 🐾",
     "matches": "Meow ❤️",
     "myCat": "Meow 🐱"
+  },
+  "logoutPopup": {
+    "title": "Meow?",
+    "message": "Meow, @{username}?",
+    "confirm": "Meow",
+    "cancel": "Meow"
   },
   "auth": {
     "loginTitle": "Meow",

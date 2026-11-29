@@ -16,9 +16,16 @@
   "nav": {
     "brand": "🐾 Catinder",
     "logout": "Logout (@{username})",
+    "logoutButton": "Logout",
     "swipe": "Swipe 🐾",
     "matches": "Matches ❤️",
     "myCat": "My Cat 🐱"
+  },
+  "logoutPopup": {
+    "title": "Log out?",
+    "message": "Are you sure you want to log out, @{username}?",
+    "confirm": "Log Out",
+    "cancel": "Cancel"
   },
   "auth": {
     "loginTitle": "Welcome Back",

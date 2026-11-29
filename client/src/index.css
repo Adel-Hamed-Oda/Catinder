@@ -77,12 +77,57 @@ body {
   flex-direction: column;
 }
 
-/* Navbar & Language Switcher */
-.lang-switcher {
+/* Top-Right Controls, Popup & Language Switcher */
+.top-right-controls {
   position: fixed;
   top: 16px;
   right: 16px;
   z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lang-switcher,
+.popup-anchor {
+  position: relative;
+}
+
+.popup-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 240px;
+  background: #ffffff;
+  border: 1px solid #f3f4f6;
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.12);
+  animation: fadeSlideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.popup-title {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+  color: #1f2937;
+}
+
+.popup-message {
+  margin: 0 0 12px;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: #4b5563;
+}
+
+.popup-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.popup-btn {
+  flex: 1;
+  padding: 8px 10px;
+  font-size: 0.82rem;
 }
 
 .lang-btn {
