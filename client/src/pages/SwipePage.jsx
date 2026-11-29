@@ -221,8 +221,6 @@ export default function SwipePage() {
               {t('swipe.purr')}
             </button>
           </div>
-
-          <p className="swipe-drag-hint cat-detail-fade-4">{t('swipe.dragHint')}</p>
         </>
       ) : (
         <div className="empty-state">

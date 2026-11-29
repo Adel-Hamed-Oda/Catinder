@@ -20,8 +20,9 @@ The Catinder backend is a minimal **Node.js + Express.js + MongoDB (Mongoose)** 
 2. **Cat Profile Management:**
    - Each logged-in user can create and edit **one** cat profile for MVP (name, age, vibe/breed tag, short funny bio, and photo URL).
 3. **Swipe Deck Feed:**
-   - Return a list of cats excluding the logged-in user's own cat and excluding any cats they have already swiped on.
+   - Return a list of opposite-gender cats (`Male` ↔ `Female`) excluding the logged-in user's own cat and excluding any cats they have already swiped on.
 4. **Swiping & Matching:**
+   - Enforce opposite-gender swiping/matching (`Male` cats can only swipe and match with `Female` cats, and vice versa).
    - Record each swipe (`"like"` or `"pass"`). Prevent duplicate swipes on the same pair of cats.
    - When a `"like"` is mutual, create a `Match` record and return match details to trigger the frontend celebration popup.
 5. **Matches List:**

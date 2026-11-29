@@ -651,13 +651,6 @@ body {
   transform: rotate(12deg);
 }
 
-.swipe-drag-hint {
-  margin: -4px 0 0;
-  text-align: center;
-  font-size: 0.8rem;
-  color: var(--text-faint);
-}
-
 .cat-card-image-wrap {
   width: 100%;
   aspect-ratio: 4 / 5;

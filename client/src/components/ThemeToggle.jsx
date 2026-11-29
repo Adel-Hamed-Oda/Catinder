@@ -57,8 +57,8 @@ export default function ThemeToggle() {
       aria-label={isDark ? t('theme.switchToLight') : t('theme.switchToDark')}
       onClick={toggleTheme}
     >
-      {isDark ? <SunIcon /> : <MoonIcon />}
-      <span>{isDark ? t('theme.light') : t('theme.dark')}</span>
+      {isDark ? <MoonIcon /> : <SunIcon />}
+      <span>{isDark ? t('theme.dark') : t('theme.light')}</span>
     </button>
   );
 }
