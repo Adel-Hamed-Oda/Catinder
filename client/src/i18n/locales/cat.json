@@ -23,6 +23,7 @@
     "brand": "🐾 Meow",
     "logout": "Meow (@{username})",
     "logoutButton": "Meow",
+    "swipingAs": "Meow:",
     "swipe": "Meow 🐾",
     "matches": "Meow ❤️",
     "myCat": "Meow 🐱"
@@ -131,7 +132,11 @@
   },
   "profile": {
     "createTitle": "Meow 🐱",
-    "editTitle": "Meow 🐱",
+    "yourCatsTitle": "Meow 🐱",
+    "addNewCatButton": "+ Meow 🐾",
+    "cancelAddCat": "← Meow",
+    "activeBadge": "Meow",
+    "editTitle": "Meow {name} 🐱",
     "editSubtitle": "Meow.",
     "saveButton": "Meow",
     "livePreview": "Meow",
@@ -158,6 +163,7 @@
   "matches": {
     "loading": "Meow... ❤️",
     "title": "Meow ❤️",
+    "titleForCat": "{name} Meow ❤️",
     "emptySubtitle": "Meow—meow!",
     "startSwiping": "Meow 🐾",
     "matchedWithOwner": "Meow @{username} meow ❤️",

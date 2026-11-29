@@ -3,6 +3,7 @@ import { toast } from 'react-toastify';
 import { apiFetch } from '../api/client';
 import CatCard from '../components/CatCard';
 import MatchModal from '../components/MatchModal';
+import { useAuth } from '../context/useAuth';
 import { translateCurrent, useLanguage } from '../i18n/useLanguage';
 
 const SWIPE_THRESHOLD = 95;
@@ -15,7 +16,9 @@ function wait(ms) {
 }
 
 export default function SwipePage() {
+  const { myCat } = useAuth();
   const { t } = useLanguage();
+  const activeCatId = myCat?._id;
   const [cats, setCats] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -28,9 +31,10 @@ export default function SwipePage() {
   const dragStartRef = useRef(null);
 
   const loadFeed = useCallback(async () => {
+    if (!activeCatId) return;
     setLoading(true);
     try {
-      const data = await apiFetch('/cats/feed');
+      const data = await apiFetch(`/cats/feed?catId=${activeCatId}`);
       setCats(Array.isArray(data) ? data : []);
       setCurrentIndex(0);
     } catch (err) {
@@ -38,12 +42,13 @@ export default function SwipePage() {
     } finally {
       setLoading(false);
     }
-  }, [t]);
+  }, [activeCatId, t]);
 
   useEffect(() => {
+    if (!activeCatId) return undefined;
     let active = true;
 
-    apiFetch('/cats/feed')
+    apiFetch(`/cats/feed?catId=${activeCatId}`)
       .then((data) => {
         if (active) {
           setCats(Array.isArray(data) ? data : []);
@@ -64,12 +69,12 @@ export default function SwipePage() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [activeCatId]);
 
   const currentCat = cats[currentIndex];
 
   async function handleSwipe(direction) {
-    if (!currentCat || swiping || exitDirection) return;
+    if (!currentCat || !activeCatId || swiping || exitDirection) return;
     setSwiping(true);
     setExitDirection(direction === 'like' ? 'right' : 'left');
 
@@ -77,7 +82,7 @@ export default function SwipePage() {
       const [result] = await Promise.all([
         apiFetch(`/cats/${currentCat._id}/swipe`, {
           method: 'POST',
-          body: JSON.stringify({ direction }),
+          body: JSON.stringify({ direction, fromCatId: activeCatId }),
         }),
         wait(EXIT_DURATION_MS),
       ]);

@@ -20,6 +20,17 @@ const DEMO_CATS = [
     bio: 'Will knock your water glass off the table at 3 AM and stare directly into your soul.',
   },
   {
+    username: 'jamie',
+    name: 'Lady Marmalade',
+    gender: 'Female',
+    species: 'House Cat',
+    age: 2,
+    domestication: 'Domesticated (Indoor)',
+    vibe: 'housecat',
+    lookingFor: 'yearning for yarn',
+    bio: 'Sir Whiskers is my chaotic roommate. I prefer sunny windowsills and polite company.',
+  },
+  {
     username: 'sam',
     name: 'Princess Toe-Beans',
     gender: 'Female',
@@ -60,8 +71,8 @@ const DEMO_CATS = [
     age: 1,
     domestication: 'Semi-Feral (Streetwise)',
     vibe: 'fluffy-digger',
-    lookingFor: 'Someone with Extra Tuna',
-    bio: 'Only swipe right if your cat tree has at least three stories and heated cushions.',
+    lookingFor: 'laptop owner',
+    bio: 'Only swipe right if your human leaves a warm MacBook open on the desk all day.',
   },
   {
     username: 'riley',
@@ -82,7 +93,7 @@ const DEMO_CATS = [
     age: 7,
     domestication: 'Wild',
     vibe: 'purredditor',
-    lookingFor: 'Nap Buddy',
+    lookingFor: '"le box"',
     bio: 'The body is round. Spends 14 hours a day moderating r/chonkers from my cave.',
   },
   {
@@ -93,7 +104,7 @@ const DEMO_CATS = [
     age: 4,
     domestication: 'Domesticated (Indoor)',
     vibe: 'housecat',
-    lookingFor: 'Purr-fect Soulmate',
+    lookingFor: 'enjoying catnip together',
     bio: 'Certified blanket kneader. Will purr like a diesel engine if you scratch my chin.',
   },
 ];
@@ -125,8 +136,9 @@ async function runSeed() {
         { upsert: true, returnDocument: 'after' }
       );
 
+      // Upsert by (owner + name) so an owner like @jamie can own multiple seeded cats
       const cat = await Cat.findOneAndUpdate(
-        { owner: user._id },
+        { owner: user._id, name: demo.name },
         {
           owner: user._id,
           name: demo.name,
@@ -145,34 +157,51 @@ async function runSeed() {
       seededCats.push(cat);
     }
 
-    // Seed a sample mutual match between Sir Whiskers & Princess Toe-Beans
-    if (seededCats.length >= 2) {
-      const [catA, catB] = seededCats;
+    // Seed a sample mutual match between Sir Whiskers (@jamie, Male) & Princess Toe-Beans (@sam, Female)
+    const sirWhiskers = seededCats.find((c) => c.name === 'Sir Whiskers');
+    const princessToeBeans = seededCats.find(
+      (c) => c.name === 'Princess Toe-Beans'
+    );
+    if (sirWhiskers && princessToeBeans) {
       await Swipe.findOneAndUpdate(
-        { fromCat: catA._id, toCat: catB._id },
+        { fromCat: sirWhiskers._id, toCat: princessToeBeans._id },
         { direction: 'like' },
         { upsert: true }
       );
       await Swipe.findOneAndUpdate(
-        { fromCat: catB._id, toCat: catA._id },
+        { fromCat: princessToeBeans._id, toCat: sirWhiskers._id },
         { direction: 'like' },
         { upsert: true }
       );
-      const pairKey = [catA._id.toString(), catB._id.toString()].sort().join('_');
+      const pairKey = [
+        sirWhiskers._id.toString(),
+        princessToeBeans._id.toString(),
+      ]
+        .sort()
+        .join('_');
       await Match.findOneAndUpdate(
         { pairKey },
-        { $setOnInsert: { cats: [catA._id, catB._id], pairKey } },
+        {
+          $setOnInsert: {
+            cats: [sirWhiskers._id, princessToeBeans._id],
+            pairKey,
+          },
+        },
         { upsert: true }
       );
     }
 
-    // Have up to 2 opposite-gender demo cats pre-like any non-demo cats so swiping right triggers a match
+    // Have up to 2 opposite-gender demo cats from DIFFERENT owners pre-like non-demo cats
     const demoCatIds = seededCats.map((c) => c._id);
     const otherCats = await Cat.find({ _id: { $nin: demoCatIds } });
 
     for (const userCat of otherCats) {
       const compatibleDemos = seededCats
-        .filter((demoCat) => demoCat.gender !== userCat.gender)
+        .filter(
+          (demoCat) =>
+            demoCat.gender !== userCat.gender &&
+            !demoCat.owner.equals(userCat.owner)
+        )
         .slice(0, 2);
 
       for (const friendlyDemo of compatibleDemos) {

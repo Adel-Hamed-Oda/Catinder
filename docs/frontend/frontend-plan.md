@@ -25,9 +25,9 @@ The Catinder frontend is a single-page **React (Vite)** web application styled l
    - Top progress slider/bar showing current step and completion percentage, stepping one-by-one through: **Cat Name** → **Gender** (`Male` / `Female`) → **Age** (range slider `0–25`) → **Species** → **Wild or Domesticated** → **Personality** (dynamically filtered by Male vs. Female) → **Looking For** → **Bio** → **Username, Password & Retype Password**.
    - No photo URL input (profile images are omitted for now and reserved for future file uploads).
    - Centered oversized `🐾 Catinder` logo fading in at the top, with the card fading in and sliding up from below.
-2. **My Cat Profile Page (`/profile`):**
-   - Form to create or update the user's cat (`name`, `age`, `vibe`, `bio`, `imageUrl`) with an instant live preview of how their card looks.
-   - New users who haven't created a cat yet are guided here automatically before swiping.
+2. **My Cats Page (`/profile`):**
+   - Allows an owner to manage **multiple cats**: switch which cat is currently active (also switchable anytime from the Navbar `Swiping as:` dropdown when owning 2+ cats), edit any cat's traits with a live card preview, or click **`+ Add New Cat 🐾`** to run through the step-by-step creation wizard for an additional cat.
+   - New users without any cats yet are guided here automatically before swiping.
 3. **Swipe Deck Page (`/`):**
    - Fetches unswiped cats from `GET /api/cats/feed` and displays the top cat card (photo, name + age, vibe pill, and bio).
    - Clicking **Hiss (❌)** sends `direction: "pass"` and advances to the next card.

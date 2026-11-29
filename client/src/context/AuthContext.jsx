@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { apiFetch } from '../api/client';
 import { translateCurrent } from '../i18n/useLanguage';
 import { AuthContext } from './useAuth';
+
+const ACTIVE_CAT_STORAGE_KEY = 'catinder_active_cat_id';
 
 export function AuthProvider({ children }) {
   const [token, setToken] = useState(() => localStorage.getItem('catinder_token'));
@@ -14,29 +16,56 @@ export function AuthProvider({ children }) {
       return null;
     }
   });
-  const [myCat, setMyCat] = useState(null);
+  const [myCats, setMyCats] = useState([]);
+  const [activeCatId, setActiveCatId] = useState(() =>
+    localStorage.getItem(ACTIVE_CAT_STORAGE_KEY)
+  );
   const [loadingCat, setLoadingCat] = useState(() =>
     Boolean(localStorage.getItem('catinder_token'))
   );
 
+  const selectActiveCat = useCallback((catId) => {
+    if (catId) {
+      localStorage.setItem(ACTIVE_CAT_STORAGE_KEY, catId);
+    } else {
+      localStorage.removeItem(ACTIVE_CAT_STORAGE_KEY);
+    }
+    setActiveCatId(catId || null);
+  }, []);
+
   useEffect(() => {
-    if (!token) return;
+    if (!token) return undefined;
 
     let active = true;
-    apiFetch('/cats/me')
-      .then((cat) => {
-        if (active) setMyCat(cat || null);
+    apiFetch('/cats/mine')
+      .then((cats) => {
+        if (!active) return;
+        const list = Array.isArray(cats) ? cats : [];
+        setMyCats(list);
+        setActiveCatId((prevId) => {
+          const stillExists = list.some((c) => c._id === prevId);
+          const nextId = stillExists ? prevId : list[0]?._id || null;
+          if (nextId) {
+            localStorage.setItem(ACTIVE_CAT_STORAGE_KEY, nextId);
+          } else {
+            localStorage.removeItem(ACTIVE_CAT_STORAGE_KEY);
+          }
+          return nextId;
+        });
       })
       .catch((err) => {
         if (!active) return;
-        setMyCat(null);
+        setMyCats([]);
         if (err.status === 401) {
           localStorage.removeItem('catinder_token');
           localStorage.removeItem('catinder_user');
+          localStorage.removeItem(ACTIVE_CAT_STORAGE_KEY);
           setToken(null);
           setUser(null);
         }
-        toast.error(err.message ? err.message : translateCurrent('errors.loadProfileFailed'));
+        toast.error(
+          err.message ? err.message : translateCurrent('errors.loadProfileFailed')
+        );
       })
       .finally(() => {
         if (active) setLoadingCat(false);
@@ -54,8 +83,10 @@ export function AuthProvider({ children }) {
     });
     localStorage.setItem('catinder_token', data.token);
     localStorage.setItem('catinder_user', JSON.stringify(data.user));
-    if ('cat' in data) {
-      setMyCat(data.cat || null);
+
+    if (Array.isArray(data.cats)) {
+      setMyCats(data.cats);
+      selectActiveCat(data.cats[0]?._id || null);
       setLoadingCat(false);
     } else {
       setLoadingCat(true);
@@ -71,7 +102,14 @@ export function AuthProvider({ children }) {
     });
     localStorage.setItem('catinder_token', data.token);
     localStorage.setItem('catinder_user', JSON.stringify(data.user));
-    setMyCat(data.cat || null);
+
+    const initialCats = Array.isArray(data.cats)
+      ? data.cats
+      : data.cat
+        ? [data.cat]
+        : [];
+    setMyCats(initialCats);
+    selectActiveCat(initialCats[0]?._id || null);
     setLoadingCat(false);
     setToken(data.token);
     setUser(data.user);
@@ -80,19 +118,43 @@ export function AuthProvider({ children }) {
   function logout() {
     localStorage.removeItem('catinder_token');
     localStorage.removeItem('catinder_user');
+    localStorage.removeItem(ACTIVE_CAT_STORAGE_KEY);
     setToken(null);
     setUser(null);
-    setMyCat(null);
+    setMyCats([]);
+    setActiveCatId(null);
     setLoadingCat(false);
   }
 
-  async function saveMyCat(catData) {
-    const savedCat = await apiFetch('/cats/me', {
+  async function addCat(catData) {
+    const createdCat = await apiFetch('/cats', {
+      method: 'POST',
+      body: JSON.stringify(catData),
+    });
+    setMyCats((prev) => [...prev, createdCat]);
+    selectActiveCat(createdCat._id);
+    return createdCat;
+  }
+
+  async function updateCat(catId, catData) {
+    const updatedCat = await apiFetch(`/cats/${catId}`, {
       method: 'PUT',
       body: JSON.stringify(catData),
     });
-    setMyCat(savedCat);
-    return savedCat;
+    setMyCats((prev) =>
+      prev.map((c) => (c._id === updatedCat._id ? updatedCat : c))
+    );
+    return updatedCat;
+  }
+
+  const myCat =
+    myCats.find((c) => c._id === activeCatId) || myCats[0] || null;
+
+  async function saveMyCat(catData) {
+    if (myCat) {
+      return updateCat(myCat._id, catData);
+    }
+    return addCat(catData);
   }
 
   return (
@@ -100,11 +162,16 @@ export function AuthProvider({ children }) {
       value={{
         user,
         token,
+        myCats,
         myCat,
+        activeCatId: myCat?._id || null,
+        selectActiveCat,
         loadingCat,
         login,
         register,
         logout,
+        addCat,
+        updateCat,
         saveMyCat,
       }}
     >

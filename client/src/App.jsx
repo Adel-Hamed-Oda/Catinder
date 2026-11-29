@@ -37,16 +37,21 @@ function AppRoutes() {
     <Routes>
       <Route
         path="/"
-        element={myCat ? <SwipePage /> : <Navigate to="/profile" replace />}
+        element={
+          myCat ? <SwipePage key={myCat._id} /> : <Navigate to="/profile" replace />
+        }
       />
       <Route
         path="/matches"
-        element={myCat ? <MatchesPage /> : <Navigate to="/profile" replace />}
+        element={
+          myCat ? (
+            <MatchesPage key={myCat._id} />
+          ) : (
+            <Navigate to="/profile" replace />
+          )
+        }
       />
-      <Route
-        path="/profile"
-        element={<ProfilePage key={myCat?._id || 'new-cat'} />}
-      />
+      <Route path="/profile" element={<ProfilePage />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

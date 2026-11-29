@@ -11,13 +11,9 @@ import {
 import { useAuth } from '../context/useAuth';
 import { useLanguage } from '../i18n/useLanguage';
 
-export default function ProfilePage() {
-  const { myCat, saveMyCat } = useAuth();
+function EditCatForm({ cat, saving, onSave }) {
   const { t } = useLanguage();
-  const navigate = useNavigate();
-
-  const [form, setForm] = useState(() => createInitialCatForm(myCat));
-  const [saving, setSaving] = useState(false);
+  const [form, setForm] = useState(() => createInitialCatForm(cat));
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -34,12 +30,56 @@ export default function ProfilePage() {
     });
   }
 
+  async function handleSubmit(e) {
+    e.preventDefault();
+    await onSave({
+      ...form,
+      name: form.name.trim(),
+      age: Number(form.age),
+    });
+  }
+
+  return (
+    <>
+      <h2 className="wizard-step-title">
+        {t('profile.editTitle', { name: cat.name })}
+      </h2>
+      <p className="subtitle">{t('profile.editSubtitle')}</p>
+
+      <form onSubmit={handleSubmit} className="form-stack">
+        <CatProfileFields form={form} onChange={handleChange} />
+
+        <button type="submit" className="btn btn-primary" disabled={saving}>
+          {saving ? t('common.saving') : t('profile.saveButton')}
+        </button>
+      </form>
+
+      <div className="preview-section">
+        <h3 className="preview-title">{t('profile.livePreview')}</h3>
+        <CatCard cat={form} />
+      </div>
+    </>
+  );
+}
+
+export default function ProfilePage() {
+  const { myCats, myCat, selectActiveCat, addCat, updateCat } = useAuth();
+  const { t } = useLanguage();
+  const navigate = useNavigate();
+
+  const [addingNew, setAddingNew] = useState(false);
+  const [saving, setSaving] = useState(false);
+
   async function handleWizardCreate({ cat }) {
+    const wasFirstCat = myCats.length === 0;
     setSaving(true);
     try {
-      await saveMyCat(cat);
+      await addCat(cat);
       toast.success(t('profile.createdToast'));
-      navigate('/');
+      setAddingNew(false);
+      if (wasFirstCat) {
+        navigate('/');
+      }
     } catch (err) {
       toast.error(err.message ? err.message : t('errors.createCatFailed'));
     } finally {
@@ -47,15 +87,11 @@ export default function ProfilePage() {
     }
   }
 
-  async function handleEditSubmit(e) {
-    e.preventDefault();
+  async function handleUpdateActiveCat(catData) {
+    if (!myCat) return;
     setSaving(true);
-
     try {
-      await saveMyCat({
-        ...form,
-        age: Number(form.age),
-      });
+      await updateCat(myCat._id, catData);
       toast.success(t('profile.savedToast'));
     } catch (err) {
       toast.error(err.message ? err.message : t('errors.saveCatFailed'));
@@ -64,7 +100,7 @@ export default function ProfilePage() {
     }
   }
 
-  if (!myCat) {
+  if (myCats.length === 0) {
     return (
       <section className="panel">
         <h1>{t('profile.createTitle')}</h1>
@@ -79,21 +115,66 @@ export default function ProfilePage() {
 
   return (
     <section className="panel">
-      <h1>{t('profile.editTitle')}</h1>
-      <p className="subtitle">{t('profile.editSubtitle')}</p>
-
-      <form onSubmit={handleEditSubmit} className="form-stack">
-        <CatProfileFields form={form} onChange={handleChange} />
-
-        <button type="submit" className="btn btn-primary" disabled={saving}>
-          {saving ? t('common.saving') : t('profile.saveButton')}
-        </button>
-      </form>
-
-      <div className="preview-section">
-        <h3 className="preview-title">{t('profile.livePreview')}</h3>
-        <CatCard cat={form} />
+      <div className="my-cats-header">
+        <h1>{t('profile.yourCatsTitle')}</h1>
+        {!addingNew ? (
+          <button
+            type="button"
+            className="btn btn-primary btn-compact"
+            onClick={() => setAddingNew(true)}
+          >
+            {t('profile.addNewCatButton')}
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="btn btn-secondary btn-compact"
+            onClick={() => setAddingNew(false)}
+          >
+            {t('profile.cancelAddCat')}
+          </button>
+        )}
       </div>
+
+      {!addingNew && (
+        <div className="my-cats-tabs">
+          {myCats.map((cat) => {
+            const isActive = myCat?._id === cat._id;
+            return (
+              <button
+                key={cat._id}
+                type="button"
+                className={`cat-tab-pill${isActive ? ' active' : ''}`}
+                onClick={() => selectActiveCat(cat._id)}
+              >
+                <span>🐱 {cat.name}</span>
+                {isActive && (
+                  <span className="cat-tab-badge">
+                    {t('profile.activeBadge')}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {addingNew ? (
+        <CatCreationWizard
+          includeAccountStep={false}
+          submitting={saving}
+          onComplete={handleWizardCreate}
+        />
+      ) : (
+        myCat && (
+          <EditCatForm
+            key={myCat._id}
+            cat={myCat}
+            saving={saving}
+            onSave={handleUpdateActiveCat}
+          />
+        )
+      )}
     </section>
   );
 }

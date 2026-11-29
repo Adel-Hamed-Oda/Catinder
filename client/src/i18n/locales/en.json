@@ -23,9 +23,10 @@
     "brand": "🐾 Catinder",
     "logout": "Logout (@{username})",
     "logoutButton": "Logout",
+    "swipingAs": "Swiping as:",
     "swipe": "Swipe 🐾",
     "matches": "Matches ❤️",
-    "myCat": "My Cat 🐱"
+    "myCat": "My Cats 🐱"
   },
   "logoutPopup": {
     "title": "Log out?",
@@ -131,7 +132,11 @@
   },
   "profile": {
     "createTitle": "Create Your Cat Profile 🐱",
-    "editTitle": "Edit Your Cat 🐱",
+    "yourCatsTitle": "Your Cats 🐱",
+    "addNewCatButton": "+ Add New Cat 🐾",
+    "cancelAddCat": "← Back to My Cats",
+    "activeBadge": "Active",
+    "editTitle": "Edit {name} 🐱",
     "editSubtitle": "Update your cat's traits or bio anytime.",
     "saveButton": "Save Cat Profile",
     "livePreview": "Live Card Preview",
@@ -158,6 +163,7 @@
   "matches": {
     "loading": "Fetching purr-fect matches... ❤️",
     "title": "Your Matches ❤️",
+    "titleForCat": "{name}'s Matches ❤️",
     "emptySubtitle": "No mutual purrs yet—keep swiping!",
     "startSwiping": "Start Swiping 🐾",
     "matchedWithOwner": "Matched with @{username}'s cat ❤️",
