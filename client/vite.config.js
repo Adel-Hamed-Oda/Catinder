@@ -1,5 +1,4 @@
 import react from "@vitejs/plugin-react";
-import env from "dotenv";
 import { defineConfig } from "vite";
 
 // https://vite.dev/config/

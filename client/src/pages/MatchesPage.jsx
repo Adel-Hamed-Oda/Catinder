@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { apiFetch } from '../api/client';
 import CatCard from '../components/CatCard';
+import { translateCurrent, useLanguage } from '../i18n/useLanguage';
 
 export default function MatchesPage() {
+  const { t } = useLanguage();
   const [matches, setMatches] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -15,7 +18,13 @@ export default function MatchesPage() {
         if (active) setMatches(Array.isArray(data) ? data : []);
       })
       .catch((err) => {
-        if (active) toast.error(err.message || 'Could not load matches.');
+        if (active) {
+          toast.error(
+            err.message
+              ? err.message
+              : translateCurrent('errors.loadMatchesFailed')
+          );
+        }
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -27,20 +36,43 @@ export default function MatchesPage() {
   }, []);
 
   if (loading) {
-    return <p className="empty-state">Fetching purr-fect matches... ❤️</p>;
+    return <p className="empty-state">{t('matches.loading')}</p>;
   }
 
   return (
     <section className="panel">
-      <h1>Your Matches ❤️</h1>
+      <h1>{t('matches.title')}</h1>
 
       {matches.length === 0 ? (
-        <p className="subtitle">No mutual purrs yet—keep swiping!</p>
+        <div className="matches-empty">
+          <p className="subtitle">{t('matches.emptySubtitle')}</p>
+          <Link to="/" className="btn btn-primary">
+            {t('matches.startSwiping')}
+          </Link>
+        </div>
       ) : (
         <div className="matches-stack">
           {matches.map((item) => {
             const cat = item.cat || item;
-            return <CatCard key={item._id || cat._id} cat={cat} />;
+            const dateLabel = item.matchedAt
+              ? new Date(item.matchedAt).toLocaleDateString()
+              : null;
+
+            return (
+              <div key={item._id || cat._id} className="match-item">
+                <div className="match-banner">
+                  <span>
+                    {cat.owner?.username
+                      ? t('matches.matchedWithOwner', {
+                          username: cat.owner.username,
+                        })
+                      : t('matches.matchedWithCat', { name: cat.name })}
+                  </span>
+                  {dateLabel && <span className="match-date">{dateLabel}</span>}
+                </div>
+                <CatCard cat={cat} />
+              </div>
+            );
           })}
         </div>
       )}

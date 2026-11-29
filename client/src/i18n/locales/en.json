@@ -1,0 +1,218 @@
+{
+  "app": {
+    "documentTitle": "Catinder 🐾",
+    "loadingCats": "Waking up the cats... 🐾"
+  },
+  "lang": {
+    "buttonAriaLabel": "Change language",
+    "en": "English",
+    "cat": "Cat"
+  },
+  "common": {
+    "loading": "Loading...",
+    "saving": "Saving...",
+    "passwordMask": "••••••••"
+  },
+  "nav": {
+    "brand": "🐾 Catinder",
+    "logout": "Logout (@{username})",
+    "swipe": "Swipe 🐾",
+    "matches": "Matches ❤️",
+    "myCat": "My Cat 🐱"
+  },
+  "auth": {
+    "loginTitle": "Welcome Back",
+    "registerTitle": "Create Your Cat 🐾",
+    "loginSubtitle": "Log in to find purr-fect matches for your cat.",
+    "username": "Username",
+    "password": "Password",
+    "retypePassword": "Retype Password",
+    "loginButton": "Log In",
+    "switchToLogin": "Already have an account? Log in",
+    "switchToSignup": "Don't have an account yet? Sign up"
+  },
+  "wizard": {
+    "pageOf": "Page {current} of {total}",
+    "percent": "{percent}%",
+    "back": "← Back",
+    "next": "Next →",
+    "signUpSubmit": "Sign Up 🐾",
+    "createCatSubmit": "Create Cat 🐾",
+    "steps": {
+      "name": {
+        "title": "What's your cat's name?",
+        "subtitle": "Every legend needs a name."
+      },
+      "gender": {
+        "title": "Gender",
+        "subtitle": "Choose Male or Female."
+      },
+      "age": {
+        "title": "Age",
+        "subtitle": "Slide to set how old your cat is."
+      },
+      "species": {
+        "title": "Species",
+        "subtitle": "Tiny house loaf or apex predator?"
+      },
+      "domestication": {
+        "title": "Wild or Domesticated?",
+        "subtitle": "Where does your cat rule their territory?"
+      },
+      "vibe": {
+        "title": "Personality",
+        "subtitle": "Pick the vibe that describes them best."
+      },
+      "lookingFor": {
+        "title": "Looking For",
+        "subtitle": "What brings your cat to Catinder?"
+      },
+      "bio": {
+        "title": "Cat Bio",
+        "subtitle": "Drop a short bio or warning label for potential matches."
+      },
+      "account": {
+        "title": "Create Your Account",
+        "subtitle": "Set a username and password to finish signing up."
+      }
+    },
+    "errors": {
+      "nameRequired": "Please enter your cat's name.",
+      "genderRequired": "Please choose a gender from the dropdown.",
+      "speciesRequired": "Please select a species from the dropdown.",
+      "domesticationRequired": "Please select wild or domesticated.",
+      "vibeRequired": "Please select a personality from the dropdown.",
+      "lookingForRequired": "Please select what your cat is looking for.",
+      "usernameLength": "Username must be between 2 and 30 characters.",
+      "passwordLength": "Password must be at least 4 characters.",
+      "passwordMismatch": "Passwords do not match!"
+    }
+  },
+  "fields": {
+    "catName": "Cat Name",
+    "catNamePlaceholder": "Sir Whiskers",
+    "gender": "Gender",
+    "selectGender": "Select gender...",
+    "age": "Age",
+    "selectedAge": "Selected Age",
+    "ageKitten": "Kitten (< 1 year)",
+    "ageOneYear": "1 year old",
+    "ageYears": "{age} years old",
+    "ageMax": "25+ years old",
+    "scaleMin": "Kitten (0)",
+    "scaleMid": "12 yrs",
+    "scaleMax": "25+ yrs",
+    "species": "Species",
+    "selectSpecies": "Select species...",
+    "domestication": "Wild or Domesticated",
+    "selectDomestication": "Select lifestyle...",
+    "personality": "Personality",
+    "personalityWithGender": "Personality ({gender})",
+    "selectPersonality": "Select personality...",
+    "pickGenderFirst": "Pick gender first...",
+    "lookingFor": "Looking For",
+    "selectLookingFor": "Select goal...",
+    "bio": "Bio",
+    "bioWithCount": "Bio ({count}/250)",
+    "bioPlaceholder": "Will knock your water glass off the table at 3 AM."
+  },
+  "profile": {
+    "createTitle": "Create Your Cat Profile 🐱",
+    "editTitle": "Edit Your Cat 🐱",
+    "editSubtitle": "Update your cat's traits or bio anytime.",
+    "saveButton": "Save Cat Profile",
+    "livePreview": "Live Card Preview",
+    "createdToast": "Cat profile created! 🐾",
+    "savedToast": "Cat profile saved! 🐾"
+  },
+  "card": {
+    "catAlt": "Cat",
+    "unnamed": "Unnamed Kitty",
+    "ageSuffixKitten": ", Kitten",
+    "ageSuffixMax": ", 25+",
+    "ageSuffixYears": ", {age}",
+    "lookingForLabel": "Looking for:",
+    "owner": "Human servant: @{username}"
+  },
+  "swipe": {
+    "loading": "Herding cats... 🐾",
+    "hiss": "❌ Hiss",
+    "purr": "❤️ Purr",
+    "emptyTitle": "No more cats in the litter box!",
+    "emptySubtitle": "Check back once more friends add their cats.",
+    "refreshButton": "Check for New Cats 🔄"
+  },
+  "matches": {
+    "loading": "Fetching purr-fect matches... ❤️",
+    "title": "Your Matches ❤️",
+    "emptySubtitle": "No mutual purrs yet—keep swiping!",
+    "startSwiping": "Start Swiping 🐾",
+    "matchedWithOwner": "Matched with @{username}'s cat ❤️",
+    "matchedWithCat": "Matched with {name} ❤️"
+  },
+  "matchModal": {
+    "title": "It's a Purr-fect Match!",
+    "body": "You and {name} both purred at each other!",
+    "bodyWithOwner": "You and {name} (@{username}) both purred at each other!",
+    "keepSwiping": "Keep Swiping",
+    "viewMatches": "View Matches ❤️"
+  },
+  "errors": {
+    "requestFailed": "Request failed ({status})",
+    "serverUnreachable": "Could not reach the server. Is the backend running?",
+    "loadProfileFailed": "Could not load your cat profile.",
+    "createCatFailed": "Failed to create cat profile.",
+    "saveCatFailed": "Failed to save cat profile.",
+    "loadFeedFailed": "Could not load cat feed.",
+    "swipeFailed": "Could not save swipe.",
+    "loadMatchesFailed": "Could not load matches."
+  },
+  "options": {
+    "gender": {
+      "Male": "Male",
+      "Female": "Female"
+    },
+    "species": {
+      "House Cat": "House Cat",
+      "Lion": "Lion",
+      "Tiger": "Tiger",
+      "Leopard": "Leopard",
+      "Cheetah": "Cheetah",
+      "Snow Leopard": "Snow Leopard",
+      "Lynx": "Lynx",
+      "Caracal": "Caracal",
+      "Serval": "Serval",
+      "Pallas's Cat": "Pallas's Cat",
+      "Cougar": "Cougar",
+      "Jaguar": "Jaguar"
+    },
+    "domestication": {
+      "Domesticated (Indoor)": "Domesticated (Indoor)",
+      "Domesticated (Indoor/Outdoor)": "Domesticated (Indoor/Outdoor)",
+      "Semi-Feral (Streetwise)": "Semi-Feral (Streetwise)",
+      "Wild": "Wild"
+    },
+    "vibe": {
+      "purredditor": "purredditor",
+      "smelly and fat podcast bro": "smelly and fat podcast bro",
+      "tooner": "tooner",
+      "giga-cat": "giga-cat",
+      "fur(and)tuna hunter": "fur(and)tuna hunter",
+      "fluffy-digger": "fluffy-digger",
+      "salmon baby": "salmon baby",
+      "tuna wife": "tuna wife",
+      "housecat": "housecat"
+    },
+    "lookingFor": {
+      "Nap Buddy": "Nap Buddy",
+      "Playdates & Zoomies": "Playdates & Zoomies",
+      "Purr-fect Soulmate": "Purr-fect Soulmate",
+      "Partner in Crime": "Partner in Crime",
+      "Someone with Extra Tuna": "Someone with Extra Tuna",
+      "yearning for yarn": "yearning for yarn",
+      "enjoying catnip together": "enjoying catnip together",
+      "laptop owner": "laptop owner",
+      "\"le box\"": "\"le box\""
+    }
+  }
+}

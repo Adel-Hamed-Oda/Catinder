@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { apiFetch } from '../api/client';
+import { translateCurrent } from '../i18n/useLanguage';
 import { AuthContext } from './useAuth';
 
 export function AuthProvider({ children }) {
@@ -27,10 +28,15 @@ export function AuthProvider({ children }) {
         if (active) setMyCat(cat || null);
       })
       .catch((err) => {
-        if (active) {
-          setMyCat(null);
-          toast.error(err.message || 'Could not load your cat profile.');
+        if (!active) return;
+        setMyCat(null);
+        if (err.status === 401) {
+          localStorage.removeItem('catinder_token');
+          localStorage.removeItem('catinder_user');
+          setToken(null);
+          setUser(null);
         }
+        toast.error(err.message ? err.message : translateCurrent('errors.loadProfileFailed'));
       })
       .finally(() => {
         if (active) setLoadingCat(false);
@@ -53,14 +59,14 @@ export function AuthProvider({ children }) {
     setUser(data.user);
   }
 
-  async function register(username, password) {
+  async function register(username, password, catData) {
     const data = await apiFetch('/auth/register', {
       method: 'POST',
-      body: JSON.stringify({ username, password }),
+      body: JSON.stringify({ username, password, cat: catData }),
     });
     localStorage.setItem('catinder_token', data.token);
     localStorage.setItem('catinder_user', JSON.stringify(data.user));
-    setMyCat(null);
+    setMyCat(data.cat || null);
     setLoadingCat(false);
     setToken(data.token);
     setUser(data.user);

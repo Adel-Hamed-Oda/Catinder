@@ -71,7 +71,87 @@ body {
   flex-direction: column;
 }
 
-/* Navbar */
+/* Navbar & Language Switcher */
+.lang-switcher {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 40;
+}
+
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  color: #374151;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transition: border-color 0.15s, color 0.15s, transform 0.1s;
+}
+
+.lang-btn:hover {
+  border-color: #ff5864;
+  color: #ff5864;
+}
+
+.lang-btn:active {
+  transform: scale(0.97);
+}
+
+.lang-code {
+  letter-spacing: 0.03em;
+}
+
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 150px;
+  background: #ffffff;
+  border: 1px solid #f3f4f6;
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lang-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #374151;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.lang-menu-item:hover {
+  background: #fff1f2;
+  color: #ff5864;
+}
+
+.lang-menu-item.active {
+  background: #ff5864;
+  color: #ffffff;
+}
+
 .navbar {
   margin-bottom: 16px;
 }
@@ -184,18 +264,154 @@ body {
 }
 
 .form-stack input,
+.form-stack select,
 .form-stack textarea {
+  width: 100%;
   padding: 10px 12px;
   border: 1px solid #d1d5db;
   border-radius: 10px;
+  background-color: #ffffff;
+  color: #1f2937;
   font: inherit;
   font-size: 0.95rem;
 }
 
 .form-stack input:focus,
+.form-stack select:focus,
 .form-stack textarea:focus {
   outline: 2px solid #ff5864;
   border-color: transparent;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 380px) {
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-divider {
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid #f3f4f6;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #ff5864;
+}
+
+/* Multi-Step Wizard & Progress Slider */
+.wizard {
+  margin-top: 8px;
+}
+
+.wizard-progress {
+  margin-bottom: 18px;
+}
+
+.wizard-progress-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #6b7280;
+  margin-bottom: 6px;
+}
+
+.wizard-progress-track {
+  position: relative;
+  width: 100%;
+  height: 10px;
+  background: #ffe4e6;
+  border-radius: 999px;
+}
+
+.wizard-progress-fill {
+  position: relative;
+  height: 100%;
+  background: #ff5864;
+  border-radius: 999px;
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wizard-progress-thumb {
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #ff5864;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(255, 88, 100, 0.45);
+}
+
+.wizard-step-card {
+  animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.wizard-step-title {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+}
+
+.wizard-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.wizard-next-btn {
+  flex: 1;
+}
+
+/* Age Range Slider */
+.age-slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.age-slider-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.age-value-pill {
+  background: #fff1f2;
+  color: #e11d48;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.age-slider {
+  width: 100%;
+  padding: 0 !important;
+  border: none !important;
+  accent-color: #ff5864;
+  cursor: pointer;
+}
+
+.age-slider:focus {
+  outline: none !important;
+}
+
+.age-slider-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: #9ca3af;
 }
 
 /* Cat Card */
@@ -206,10 +422,28 @@ body {
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
 }
 
+.cat-card-enter {
+  animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 .cat-card-image-wrap {
   width: 100%;
   aspect-ratio: 4 / 5;
   background: #ffe4e6;
+}
+
+.cat-card-banner {
+  width: 100%;
+  height: 150px;
+  background: linear-gradient(135deg, #ffe4e6 0%, #fecdd3 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cat-card-banner-icon {
+  font-size: 4rem;
+  filter: drop-shadow(0 4px 10px rgba(255, 88, 100, 0.2));
 }
 
 .cat-card-image {
@@ -243,6 +477,28 @@ body {
   font-weight: 700;
   padding: 4px 10px;
   border-radius: 999px;
+}
+
+.cat-traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.trait-pill {
+  background: #f3f4f6;
+  color: #374151;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.cat-looking-for {
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  color: #e11d48;
 }
 
 .cat-card-bio {
@@ -368,6 +624,40 @@ body {
   gap: 16px;
 }
 
+.matches-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.match-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.match-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #e11d48;
+  background: #fff1f2;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+.match-date {
+  font-weight: 500;
+  color: #9ca3af;
+}
+
+.empty-cta {
+  margin-top: 12px;
+}
+
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -389,7 +679,17 @@ body {
 }
 
 .modal-emoji {
-  font-size: 3rem;
+  font-size: 2.5rem;
+}
+
+.modal-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 999px;
+  object-fit: cover;
+  margin: 10px auto 6px;
+  display: block;
+  border: 3px solid #ff5864;
 }
 
 .modal-actions {

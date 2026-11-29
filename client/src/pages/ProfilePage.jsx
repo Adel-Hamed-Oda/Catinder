@@ -2,119 +2,96 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import CatCard from '../components/CatCard';
+import CatCreationWizard from '../components/CatCreationWizard';
+import CatProfileFields from '../components/CatProfileFields';
+import {
+  PERSONALITIES_BY_GENDER,
+  createInitialCatForm,
+} from '../constants/catOptions';
 import { useAuth } from '../context/useAuth';
+import { useLanguage } from '../i18n/useLanguage';
 
 export default function ProfilePage() {
   const { myCat, saveMyCat } = useAuth();
+  const { t } = useLanguage();
   const navigate = useNavigate();
 
-  const [form, setForm] = useState(() => ({
-    name: myCat?.name || '',
-    age: myCat?.age ?? '',
-    vibe: myCat?.vibe || '',
-    bio: myCat?.bio || '',
-    imageUrl: myCat?.imageUrl || '',
-  }));
+  const [form, setForm] = useState(() => createInitialCatForm(myCat));
   const [saving, setSaving] = useState(false);
 
   function handleChange(e) {
     const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
+    setForm((prev) => {
+      if (name === 'gender') {
+        const allowedForGender = PERSONALITIES_BY_GENDER[value] || [];
+        const keepVibe = allowedForGender.includes(prev.vibe) ? prev.vibe : '';
+        return { ...prev, gender: value, vibe: keepVibe };
+      }
+      if (name === 'age') {
+        return { ...prev, age: Number(value) };
+      }
+      return { ...prev, [name]: value };
+    });
   }
 
-  async function handleSubmit(e) {
-    e.preventDefault();
+  async function handleWizardCreate({ cat }) {
     setSaving(true);
-
     try {
-      const hadCat = Boolean(myCat);
-      await saveMyCat({
-        ...form,
-        age: Number(form.age),
-      });
-      toast.success('Cat profile saved! 🐾');
-      if (!hadCat) {
-        navigate('/');
-      }
+      await saveMyCat(cat);
+      toast.success(t('profile.createdToast'));
+      navigate('/');
     } catch (err) {
-      toast.error(err.message || 'Failed to save cat profile.');
+      toast.error(err.message ? err.message : t('errors.createCatFailed'));
     } finally {
       setSaving(false);
     }
   }
 
+  async function handleEditSubmit(e) {
+    e.preventDefault();
+    setSaving(true);
+
+    try {
+      await saveMyCat({
+        ...form,
+        age: Number(form.age),
+      });
+      toast.success(t('profile.savedToast'));
+    } catch (err) {
+      toast.error(err.message ? err.message : t('errors.saveCatFailed'));
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  if (!myCat) {
+    return (
+      <section className="panel">
+        <h1>{t('profile.createTitle')}</h1>
+        <CatCreationWizard
+          includeAccountStep={false}
+          submitting={saving}
+          onComplete={handleWizardCreate}
+        />
+      </section>
+    );
+  }
+
   return (
     <section className="panel">
-      <h1>{myCat ? 'Edit Your Cat 🐱' : 'Create Your Cat Profile 🐱'}</h1>
-      <p className="subtitle">Show off your cat&apos;s best angle to the friend group.</p>
+      <h1>{t('profile.editTitle')}</h1>
+      <p className="subtitle">{t('profile.editSubtitle')}</p>
 
-      <form onSubmit={handleSubmit} className="form-stack">
-        <label>
-          Cat Name
-          <input
-            name="name"
-            value={form.name}
-            onChange={handleChange}
-            placeholder="Sir Whiskers"
-            required
-          />
-        </label>
-
-        <label>
-          Age (years)
-          <input
-            name="age"
-            type="number"
-            min="0"
-            max="35"
-            value={form.age}
-            onChange={handleChange}
-            placeholder="3"
-            required
-          />
-        </label>
-
-        <label>
-          Vibe / Breed
-          <input
-            name="vibe"
-            value={form.vibe}
-            onChange={handleChange}
-            placeholder="Single Orange Braincell"
-          />
-        </label>
-
-        <label>
-          Photo URL
-          <input
-            name="imageUrl"
-            type="url"
-            value={form.imageUrl}
-            onChange={handleChange}
-            placeholder="https://example.com/my-cat.jpg"
-            required
-          />
-        </label>
-
-        <label>
-          Bio
-          <textarea
-            name="bio"
-            rows="3"
-            maxLength="250"
-            value={form.bio}
-            onChange={handleChange}
-            placeholder="Will knock your water glass off the table at 3 AM."
-          />
-        </label>
+      <form onSubmit={handleEditSubmit} className="form-stack">
+        <CatProfileFields form={form} onChange={handleChange} />
 
         <button type="submit" className="btn btn-primary" disabled={saving}>
-          {saving ? 'Saving...' : 'Save Cat Profile'}
+          {saving ? t('common.saving') : t('profile.saveButton')}
         </button>
       </form>
 
       <div className="preview-section">
-        <h3 className="preview-title">Live Card Preview</h3>
+        <h3 className="preview-title">{t('profile.livePreview')}</h3>
         <CatCard cat={form} />
       </div>
     </section>

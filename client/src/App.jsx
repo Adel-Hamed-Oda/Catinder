@@ -2,9 +2,12 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import CatStepSpawner from './components/CatStepSpawner';
+import LanguageSwitcher from './components/LanguageSwitcher';
 import Navbar from './components/Navbar';
 import { AuthProvider } from './context/AuthContext';
 import { useAuth } from './context/useAuth';
+import { LanguageProvider } from './i18n/LanguageContext';
+import { useLanguage } from './i18n/useLanguage';
 import AuthPage from './pages/AuthPage';
 import MatchesPage from './pages/MatchesPage';
 import ProfilePage from './pages/ProfilePage';
@@ -12,9 +15,10 @@ import SwipePage from './pages/SwipePage';
 
 function AppRoutes() {
   const { user, myCat, loadingCat } = useAuth();
+  const { t } = useLanguage();
 
   if (loadingCat) {
-    return <p className="empty-state">Waking up the cats... 🐾</p>;
+    return <p className="empty-state">{t('app.loadingCats')}</p>;
   }
 
   if (!user) {
@@ -47,23 +51,26 @@ function AppRoutes() {
 export default function App() {
   return (
     <BrowserRouter>
-      <AuthProvider>
-        <CatStepSpawner />
-        <div className="app-shell">
-          <Navbar />
-          <main className="app-main">
-            <AppRoutes />
-          </main>
-        </div>
-        <ToastContainer
-          position="top-right"
-          autoClose={3500}
-          newestOnTop
-          closeOnClick
-          pauseOnHover
-          theme="light"
-        />
-      </AuthProvider>
+      <LanguageProvider>
+        <AuthProvider>
+          <CatStepSpawner />
+          <LanguageSwitcher />
+          <div className="app-shell">
+            <Navbar />
+            <main className="app-main">
+              <AppRoutes />
+            </main>
+          </div>
+          <ToastContainer
+            position="top-right"
+            autoClose={3500}
+            newestOnTop
+            closeOnClick
+            pauseOnHover
+            theme="light"
+          />
+        </AuthProvider>
+      </LanguageProvider>
     </BrowserRouter>
   );
 }

@@ -1,12 +1,4 @@
-#as usual
-.vscode/
-
-#I don't want the docs to be commited
-/docs/
-
-#personal stuff
-.env
-
-#npm stuff
-package-lock.json
 node_modules/
+dist/
+.env
+.DS_Store

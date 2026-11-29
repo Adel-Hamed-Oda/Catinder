@@ -1,28 +1,40 @@
 import { useState } from 'react';
 import { toast } from 'react-toastify';
+import CatCreationWizard from '../components/CatCreationWizard';
 import { useAuth } from '../context/useAuth';
+import { useLanguage } from '../i18n/useLanguage';
 
 export default function AuthPage() {
   const { login, register } = useAuth();
+  const { t } = useLanguage();
   const [isRegister, setIsRegister] = useState(false);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  async function handleSubmit(e) {
+  async function handleLoginSubmit(e) {
     e.preventDefault();
     setSubmitting(true);
 
     try {
-      if (isRegister) {
-        await register(username.trim(), password);
-      } else {
-        await login(username.trim(), password);
-      }
+      await login(username.trim(), password);
     } catch (err) {
-      toast.error(
-        err.message || 'Could not reach the server. Is the backend running?'
-      );
+      toast.error(err.message ? err.message : t('errors.serverUnreachable'));
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function handleWizardComplete({
+    username: newUsername,
+    password: newPassword,
+    cat,
+  }) {
+    setSubmitting(true);
+    try {
+      await register(newUsername, newPassword, cat);
+    } catch (err) {
+      toast.error(err.message ? err.message : t('errors.serverUnreachable'));
     } finally {
       setSubmitting(false);
     }
@@ -30,48 +42,55 @@ export default function AuthPage() {
 
   return (
     <section className="panel auth-box">
-      <h1 className="auth-title">{isRegister ? 'Join Catinder 🐾' : 'Welcome Back'}</h1>
-      <p className="subtitle">
-        {isRegister
-          ? 'Create an account to set up your cat profile.'
-          : 'Log in to find purr-fect matches for your cat.'}
-      </p>
+      <h1 className="auth-title">
+        {isRegister ? t('auth.registerTitle') : t('auth.loginTitle')}
+      </h1>
 
-      <form onSubmit={handleSubmit} className="form-stack">
-        <label>
-          Username
-          <input
-            type="text"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            required
-          />
-        </label>
+      {!isRegister ? (
+        <>
+          <p className="subtitle">{t('auth.loginSubtitle')}</p>
 
-        <label>
-          Password
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="••••••••"
-            required
-          />
-        </label>
+          <form onSubmit={handleLoginSubmit} className="form-stack">
+            <label>
+              {t('auth.username')}
+              <input
+                type="text"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                required
+              />
+            </label>
 
-        <button type="submit" className="btn btn-primary" disabled={submitting}>
-          {submitting ? 'Loading...' : isRegister ? 'Sign Up' : 'Log In'}
-        </button>
-      </form>
+            <label>
+              {t('auth.password')}
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder={t('common.passwordMask')}
+                required
+              />
+            </label>
+
+            <button type="submit" className="btn btn-primary" disabled={submitting}>
+              {submitting ? t('common.loading') : t('auth.loginButton')}
+            </button>
+          </form>
+        </>
+      ) : (
+        <CatCreationWizard
+          includeAccountStep
+          submitting={submitting}
+          onComplete={handleWizardComplete}
+        />
+      )}
 
       <button
         type="button"
         className="btn-link"
         onClick={() => setIsRegister((prev) => !prev)}
       >
-        {isRegister
-          ? 'Already have an account? Log in'
-          : "Don't have an account yet? Sign up"}
+        {isRegister ? t('auth.switchToLogin') : t('auth.switchToSignup')}
       </button>
     </section>
   );

@@ -1,0 +1,218 @@
+{
+  "app": {
+    "documentTitle": "Meow 🐾",
+    "loadingCats": "Meow... 🐾"
+  },
+  "lang": {
+    "buttonAriaLabel": "Meow",
+    "en": "English",
+    "cat": "Meow"
+  },
+  "common": {
+    "loading": "Meow...",
+    "saving": "Meow...",
+    "passwordMask": "••••••••"
+  },
+  "nav": {
+    "brand": "🐾 Meow",
+    "logout": "Meow (@{username})",
+    "swipe": "Meow 🐾",
+    "matches": "Meow ❤️",
+    "myCat": "Meow 🐱"
+  },
+  "auth": {
+    "loginTitle": "Meow",
+    "registerTitle": "Meow 🐾",
+    "loginSubtitle": "Meow.",
+    "username": "Meow",
+    "password": "Meow",
+    "retypePassword": "Meow",
+    "loginButton": "Meow",
+    "switchToLogin": "Meow? Meow",
+    "switchToSignup": "Meow? Meow"
+  },
+  "wizard": {
+    "pageOf": "Meow {current} meow {total}",
+    "percent": "{percent}%",
+    "back": "← Meow",
+    "next": "Meow →",
+    "signUpSubmit": "Meow 🐾",
+    "createCatSubmit": "Meow 🐾",
+    "steps": {
+      "name": {
+        "title": "Meow?",
+        "subtitle": "Meow."
+      },
+      "gender": {
+        "title": "Meow",
+        "subtitle": "Meow."
+      },
+      "age": {
+        "title": "Meow",
+        "subtitle": "Meow."
+      },
+      "species": {
+        "title": "Meow",
+        "subtitle": "Meow?"
+      },
+      "domestication": {
+        "title": "Meow?",
+        "subtitle": "Meow?"
+      },
+      "vibe": {
+        "title": "Meow",
+        "subtitle": "Meow."
+      },
+      "lookingFor": {
+        "title": "Meow",
+        "subtitle": "Meow?"
+      },
+      "bio": {
+        "title": "Meow",
+        "subtitle": "Meow."
+      },
+      "account": {
+        "title": "Meow",
+        "subtitle": "Meow."
+      }
+    },
+    "errors": {
+      "nameRequired": "Meow.",
+      "genderRequired": "Meow.",
+      "speciesRequired": "Meow.",
+      "domesticationRequired": "Meow.",
+      "vibeRequired": "Meow.",
+      "lookingForRequired": "Meow.",
+      "usernameLength": "Meow 2 meow 30 meow.",
+      "passwordLength": "Meow 4 meow.",
+      "passwordMismatch": "Meow!"
+    }
+  },
+  "fields": {
+    "catName": "Meow",
+    "catNamePlaceholder": "Meow",
+    "gender": "Meow",
+    "selectGender": "Meow...",
+    "age": "Meow",
+    "selectedAge": "Meow",
+    "ageKitten": "Meow (< 1 meow)",
+    "ageOneYear": "1 meow",
+    "ageYears": "{age} meow",
+    "ageMax": "25+ meow",
+    "scaleMin": "Meow (0)",
+    "scaleMid": "12 meow",
+    "scaleMax": "25+ meow",
+    "species": "Meow",
+    "selectSpecies": "Meow...",
+    "domestication": "Meow",
+    "selectDomestication": "Meow...",
+    "personality": "Meow",
+    "personalityWithGender": "Meow ({gender})",
+    "selectPersonality": "Meow...",
+    "pickGenderFirst": "Meow...",
+    "lookingFor": "Meow",
+    "selectLookingFor": "Meow...",
+    "bio": "Meow",
+    "bioWithCount": "Meow ({count}/250)",
+    "bioPlaceholder": "Meow 3 Meow."
+  },
+  "profile": {
+    "createTitle": "Meow 🐱",
+    "editTitle": "Meow 🐱",
+    "editSubtitle": "Meow.",
+    "saveButton": "Meow",
+    "livePreview": "Meow",
+    "createdToast": "Meow! 🐾",
+    "savedToast": "Meow! 🐾"
+  },
+  "card": {
+    "catAlt": "Meow",
+    "unnamed": "Meow",
+    "ageSuffixKitten": ", Meow",
+    "ageSuffixMax": ", 25+",
+    "ageSuffixYears": ", {age}",
+    "lookingForLabel": "Meow:",
+    "owner": "Meow: @{username}"
+  },
+  "swipe": {
+    "loading": "Meow... 🐾",
+    "hiss": "❌ Meow",
+    "purr": "❤️ Meow",
+    "emptyTitle": "Meow!",
+    "emptySubtitle": "Meow.",
+    "refreshButton": "Meow 🔄"
+  },
+  "matches": {
+    "loading": "Meow... ❤️",
+    "title": "Meow ❤️",
+    "emptySubtitle": "Meow—meow!",
+    "startSwiping": "Meow 🐾",
+    "matchedWithOwner": "Meow @{username} meow ❤️",
+    "matchedWithCat": "Meow {name} ❤️"
+  },
+  "matchModal": {
+    "title": "Meow!",
+    "body": "Meow {name} meow!",
+    "bodyWithOwner": "Meow {name} (@{username}) meow!",
+    "keepSwiping": "Meow",
+    "viewMatches": "Meow ❤️"
+  },
+  "errors": {
+    "requestFailed": "Meow ({status})",
+    "serverUnreachable": "Meow. Meow?",
+    "loadProfileFailed": "Meow.",
+    "createCatFailed": "Meow.",
+    "saveCatFailed": "Meow.",
+    "loadFeedFailed": "Meow.",
+    "swipeFailed": "Meow.",
+    "loadMatchesFailed": "Meow."
+  },
+  "options": {
+    "gender": {
+      "Male": "Meow",
+      "Female": "Meow"
+    },
+    "species": {
+      "House Cat": "Meow",
+      "Lion": "Meow",
+      "Tiger": "Meow",
+      "Leopard": "Meow",
+      "Cheetah": "Meow",
+      "Snow Leopard": "Meow",
+      "Lynx": "Meow",
+      "Caracal": "Meow",
+      "Serval": "Meow",
+      "Pallas's Cat": "Meow",
+      "Cougar": "Meow",
+      "Jaguar": "Meow"
+    },
+    "domestication": {
+      "Domesticated (Indoor)": "Meow (Meow)",
+      "Domesticated (Indoor/Outdoor)": "Meow (Meow/Meow)",
+      "Semi-Feral (Streetwise)": "Meow (Meow)",
+      "Wild": "Meow"
+    },
+    "vibe": {
+      "purredditor": "meow",
+      "smelly and fat podcast bro": "meow",
+      "tooner": "meow",
+      "giga-cat": "meow",
+      "fur(and)tuna hunter": "meow",
+      "fluffy-digger": "meow",
+      "salmon baby": "meow",
+      "tuna wife": "meow",
+      "housecat": "meow"
+    },
+    "lookingFor": {
+      "Nap Buddy": "Meow",
+      "Playdates & Zoomies": "Meow & Meow",
+      "Purr-fect Soulmate": "Meow",
+      "Partner in Crime": "Meow",
+      "Someone with Extra Tuna": "Meow",
+      "yearning for yarn": "meow",
+      "enjoying catnip together": "meow",
+      "laptop owner": "meow",
+      "\"le box\"": "\"meow\""
+    }
+  }
+}
