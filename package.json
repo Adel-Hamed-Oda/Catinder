@@ -6,5 +6,8 @@
     "dev:client": "npm --prefix client run dev",
     "seed": "npm --prefix server run seed",
     "reseed": "npm --prefix server run reseed"
+  },
+  "dependencies": {
+    "concurrently": "^10.0.7"
   }
 }
