@@ -21,12 +21,18 @@
   },
   "nav": {
     "brand": "🐾 Catinder",
+    "home": "Home",
+    "cats": "Cats 🐱",
     "logout": "Logout (@{username})",
     "logoutButton": "Logout",
     "swipingAs": "Swiping as:",
     "swipe": "Swipe 🐾",
     "matches": "Matches ❤️",
     "myCat": "My Cats 🐱"
+  },
+  "home": {
+    "swipingTab": "Swiping 🐾",
+    "matchesTab": "Matches ❤️"
   },
   "logoutPopup": {
     "title": "Log out?",

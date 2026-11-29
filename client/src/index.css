@@ -259,32 +259,80 @@ body {
   color: #ffffff;
 }
 
-/* Navbar */
-.navbar {
-  padding-top: 34px;
-  margin-bottom: 24px;
-  transition: padding-top 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    margin-bottom 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+/* Auto-Hiding Top Navbar & Brand Header */
+.navbar-peek-indicator {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 72px;
+  height: 5px;
+  border-radius: 0 0 999px 999px;
+  background: var(--accent);
+  opacity: 0.55;
+  z-index: 44;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
 }
 
-.app-shell-authenticated .navbar {
-  padding-top: 2px;
-  margin-bottom: 14px;
+.navbar-peek-indicator.hidden {
+  opacity: 0;
 }
 
-.navbar-brand {
+.auto-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 45;
+  background: var(--surface-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  padding: 10px 20px;
+  transform: translateY(-105%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease, background-color 0.2s ease;
+}
+
+.auto-navbar.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.auto-navbar-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.auto-navbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-header {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 6px;
-  padding: 12px 0 8px;
-  transition: padding 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  padding-top: 42px;
+  margin-bottom: 24px;
+  transition: padding-top 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-bottom 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.app-shell-authenticated .navbar-brand {
-  padding: 4px 0 6px;
+.app-shell-authenticated .brand-header {
+  padding-top: 14px;
+  margin-bottom: 12px;
 }
 
 .brand-logo {
@@ -302,6 +350,74 @@ body {
   font-size: 2.35rem;
 }
 
+.navbar-links {
+  display: inline-flex;
+  gap: 6px;
+  background: var(--surface-muted);
+  padding: 5px;
+  border-radius: 999px;
+  transition: background-color 0.2s ease;
+}
+
+.navbar-links a {
+  text-align: center;
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 7px 18px;
+  border-radius: 999px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.navbar-links a.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* Home View & Sub-Tabs (Swiping / Matches) */
+.home-view {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.home-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.home-subtabs {
+  display: inline-flex;
+  flex: 1;
+  min-width: 220px;
+  gap: 6px;
+  background: var(--surface);
+  padding: 5px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-card);
+}
+
+.home-subtab {
+  flex: 1;
+  text-align: center;
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 8px 14px;
+  border-radius: 999px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.home-subtab.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
 .active-cat-switcher {
   display: inline-flex;
   align-items: center;
@@ -312,7 +428,7 @@ body {
   background: var(--surface);
   border: 1px solid var(--border-btn);
   border-radius: 999px;
-  padding: 4px 10px 4px 12px;
+  padding: 7px 12px;
   box-shadow: var(--shadow-card);
 }
 
@@ -327,34 +443,6 @@ body {
 
 .active-cat-select:focus {
   outline: none;
-}
-
-.navbar-links {
-  display: flex;
-  gap: 8px;
-  background: var(--surface);
-  padding: 6px;
-  border-radius: 999px;
-  box-shadow: var(--shadow-card);
-  animation: fadeIn 0.45s ease-out 0.12s both;
-  transition: background-color 0.2s ease;
-}
-
-.navbar-links a {
-  flex: 1;
-  text-align: center;
-  text-decoration: none;
-  color: var(--text-secondary);
-  font-weight: 600;
-  font-size: 0.9rem;
-  padding: 8px 10px;
-  border-radius: 999px;
-  transition: background 0.15s, color 0.15s;
-}
-
-.navbar-links a.active {
-  background: var(--accent);
-  color: #ffffff;
 }
 
 /* Panels & Forms */

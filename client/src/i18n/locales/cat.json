@@ -21,12 +21,18 @@
   },
   "nav": {
     "brand": "🐾 Meow",
+    "home": "Meow",
+    "cats": "Meow 🐱",
     "logout": "Meow (@{username})",
     "logoutButton": "Meow",
     "swipingAs": "Meow:",
     "swipe": "Meow 🐾",
     "matches": "Meow ❤️",
     "myCat": "Meow 🐱"
+  },
+  "home": {
+    "swipingTab": "Meow 🐾",
+    "matchesTab": "Meow ❤️"
   },
   "logoutPopup": {
     "title": "Meow?",

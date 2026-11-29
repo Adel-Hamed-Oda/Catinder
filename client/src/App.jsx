@@ -2,10 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import CatStepSpawner from './components/CatStepSpawner';
-import LanguageSwitcher from './components/LanguageSwitcher';
-import LogoutButton from './components/LogoutButton';
 import Navbar from './components/Navbar';
-import ThemeToggle from './components/ThemeToggle';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { useAuth } from './context/useAuth';
@@ -13,9 +10,8 @@ import { useTheme } from './context/useTheme';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { useLanguage } from './i18n/useLanguage';
 import AuthPage from './pages/AuthPage';
-import MatchesPage from './pages/MatchesPage';
+import HomePage from './pages/HomePage';
 import ProfilePage from './pages/ProfilePage';
-import SwipePage from './pages/SwipePage';
 
 function AppRoutes() {
   const { user, myCat, loadingCat } = useAuth();
@@ -38,20 +34,17 @@ function AppRoutes() {
       <Route
         path="/"
         element={
-          myCat ? <SwipePage key={myCat._id} /> : <Navigate to="/profile" replace />
+          myCat ? <HomePage tab="swiping" /> : <Navigate to="/cats" replace />
         }
       />
       <Route
         path="/matches"
         element={
-          myCat ? (
-            <MatchesPage key={myCat._id} />
-          ) : (
-            <Navigate to="/profile" replace />
-          )
+          myCat ? <HomePage tab="matches" /> : <Navigate to="/cats" replace />
         }
       />
-      <Route path="/profile" element={<ProfilePage />} />
+      <Route path="/cats" element={<ProfilePage />} />
+      <Route path="/profile" element={<Navigate to="/cats" replace />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
@@ -60,17 +53,16 @@ function AppRoutes() {
 function AppShell() {
   const { user } = useAuth();
   const { theme } = useTheme();
+  const { t } = useLanguage();
 
   return (
     <>
       <CatStepSpawner />
-      <div className="top-right-controls">
-        <LogoutButton />
-        <ThemeToggle />
-        <LanguageSwitcher />
-      </div>
+      <Navbar />
       <div className={`app-shell${user ? ' app-shell-authenticated' : ''}`}>
-        <Navbar />
+        <div className="brand-header">
+          <span className="brand-logo">{t('nav.brand')}</span>
+        </div>
         <main className="app-main">
           <AppRoutes />
         </main>
