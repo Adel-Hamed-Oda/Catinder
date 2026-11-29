@@ -27,7 +27,7 @@ router.get('/', async (req, res, next) => {
         const otherCat = match.cats.find(
           (cat) => cat && !cat._id.equals(myCat._id)
         );
-        if (!otherCat) return null;
+        if (!otherCat || otherCat.gender === myCat.gender) return null;
         return {
           _id: match._id,
           matchedAt: match.createdAt,

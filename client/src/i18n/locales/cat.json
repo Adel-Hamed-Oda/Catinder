@@ -8,6 +8,12 @@
     "en": "English",
     "cat": "Meow"
   },
+  "theme": {
+    "light": "Meow",
+    "dark": "Meow",
+    "switchToDark": "Meow",
+    "switchToLight": "Meow"
+  },
   "common": {
     "loading": "Meow...",
     "saving": "Meow...",

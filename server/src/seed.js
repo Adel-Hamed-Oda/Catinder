@@ -166,12 +166,16 @@ async function runSeed() {
       );
     }
 
-    // Have the first 3 demo cats pre-like any non-demo cats so swiping right triggers a match
+    // Have up to 2 opposite-gender demo cats pre-like any non-demo cats so swiping right triggers a match
     const demoCatIds = seededCats.map((c) => c._id);
     const otherCats = await Cat.find({ _id: { $nin: demoCatIds } });
 
     for (const userCat of otherCats) {
-      for (const friendlyDemo of seededCats.slice(0, 3)) {
+      const compatibleDemos = seededCats
+        .filter((demoCat) => demoCat.gender !== userCat.gender)
+        .slice(0, 2);
+
+      for (const friendlyDemo of compatibleDemos) {
         await Swipe.findOneAndUpdate(
           { fromCat: friendlyDemo._id, toCat: userCat._id },
           { direction: 'like' },

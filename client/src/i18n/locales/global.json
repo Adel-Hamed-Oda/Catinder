@@ -8,6 +8,12 @@
     "en": "English",
     "cat": "Cat"
   },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "switchToDark": "Switch to dark theme",
+    "switchToLight": "Switch to light theme"
+  },
   "common": {
     "loading": "Loading...",
     "saving": "Saving...",

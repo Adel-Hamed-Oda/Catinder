@@ -31,11 +31,23 @@ router.put('/me', async (req, res, next) => {
       return res.status(400).json({ message: parsedCat.error });
     }
 
+    const existingCat = await Cat.findOne({ owner: req.userId });
+
     const cat = await Cat.findOneAndUpdate(
       { owner: req.userId },
       { owner: req.userId, ...parsedCat.value },
       { upsert: true, returnDocument: 'after', runValidators: true }
     ).populate('owner', 'username');
+
+    // If the cat's gender changed, clear old swipes/matches that would now be same-gender
+    if (existingCat && existingCat.gender !== parsedCat.value.gender) {
+      await Promise.all([
+        Swipe.deleteMany({
+          $or: [{ fromCat: cat._id }, { toCat: cat._id }],
+        }),
+        Match.deleteMany({ cats: cat._id }),
+      ]);
+    }
 
     return res.json(cat);
   } catch (err) {
@@ -43,7 +55,7 @@ router.put('/me', async (req, res, next) => {
   }
 });
 
-// GET /api/cats/feed (cats the current user's cat has not swiped on yet)
+// GET /api/cats/feed (opposite-gender cats not swiped on yet)
 router.get('/feed', async (req, res, next) => {
   try {
     const myCat = await Cat.findOne({ owner: req.userId });
@@ -53,12 +65,17 @@ router.get('/feed', async (req, res, next) => {
         .json({ message: 'Create your cat profile before swiping!' });
     }
 
+    const oppositeGender = myCat.gender === 'Male' ? 'Female' : 'Male';
+
     const existingSwipes = await Swipe.find({ fromCat: myCat._id }).select(
       'toCat'
     );
     const excludedIds = [myCat._id, ...existingSwipes.map((s) => s.toCat)];
 
-    const feed = await Cat.find({ _id: { $nin: excludedIds } })
+    const feed = await Cat.find({
+      _id: { $nin: excludedIds },
+      gender: oppositeGender,
+    })
       .populate('owner', 'username')
       .sort({ createdAt: -1 });
 
@@ -103,6 +120,12 @@ router.post('/:targetCatId/swipe', async (req, res, next) => {
     );
     if (!targetCat) {
       return res.status(404).json({ message: 'Cat not found.' });
+    }
+
+    if (myCat.gender === targetCat.gender) {
+      return res.status(400).json({
+        message: 'Male cats can only match with female cats and vice versa.',
+      });
     }
 
     await Swipe.findOneAndUpdate(

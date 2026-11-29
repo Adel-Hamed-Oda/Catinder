@@ -5,8 +5,11 @@ import CatStepSpawner from './components/CatStepSpawner';
 import LanguageSwitcher from './components/LanguageSwitcher';
 import LogoutButton from './components/LogoutButton';
 import Navbar from './components/Navbar';
+import ThemeToggle from './components/ThemeToggle';
 import { AuthProvider } from './context/AuthContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { useAuth } from './context/useAuth';
+import { useTheme } from './context/useTheme';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { useLanguage } from './i18n/useLanguage';
 import AuthPage from './pages/AuthPage';
@@ -51,38 +54,44 @@ function AppRoutes() {
 
 function AppShell() {
   const { user } = useAuth();
+  const { theme } = useTheme();
 
   return (
-    <div className={`app-shell${user ? ' app-shell-authenticated' : ''}`}>
-      <Navbar />
-      <main className="app-main">
-        <AppRoutes />
-      </main>
-    </div>
+    <>
+      <CatStepSpawner />
+      <div className="top-right-controls">
+        <LogoutButton />
+        <ThemeToggle />
+        <LanguageSwitcher />
+      </div>
+      <div className={`app-shell${user ? ' app-shell-authenticated' : ''}`}>
+        <Navbar />
+        <main className="app-main">
+          <AppRoutes />
+        </main>
+      </div>
+      <ToastContainer
+        position="top-right"
+        autoClose={3500}
+        newestOnTop
+        closeOnClick
+        pauseOnHover
+        theme={theme}
+      />
+    </>
   );
 }
 
 export default function App() {
   return (
     <BrowserRouter>
-      <LanguageProvider>
-        <AuthProvider>
-          <CatStepSpawner />
-          <div className="top-right-controls">
-            <LogoutButton />
-            <LanguageSwitcher />
-          </div>
-          <AppShell />
-          <ToastContainer
-            position="top-right"
-            autoClose={3500}
-            newestOnTop
-            closeOnClick
-            pauseOnHover
-            theme="light"
-          />
-        </AuthProvider>
-      </LanguageProvider>
+      <ThemeProvider>
+        <LanguageProvider>
+          <AuthProvider>
+            <AppShell />
+          </AuthProvider>
+        </LanguageProvider>
+      </ThemeProvider>
     </BrowserRouter>
   );
 }
