@@ -48,6 +48,19 @@ function AppRoutes() {
   );
 }
 
+function AppShell() {
+  const { user } = useAuth();
+
+  return (
+    <div className={`app-shell${user ? ' app-shell-authenticated' : ''}`}>
+      <Navbar />
+      <main className="app-main">
+        <AppRoutes />
+      </main>
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -55,12 +68,7 @@ export default function App() {
         <AuthProvider>
           <CatStepSpawner />
           <LanguageSwitcher />
-          <div className="app-shell">
-            <Navbar />
-            <main className="app-main">
-              <AppRoutes />
-            </main>
-          </div>
+          <AppShell />
           <ToastContainer
             position="top-right"
             autoClose={3500}

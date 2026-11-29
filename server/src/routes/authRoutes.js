@@ -84,11 +84,16 @@ router.post('/login', async (req, res, next) => {
       return res.status(401).json({ message: 'Invalid username or password.' });
     }
 
+    const cat = await Cat.findOne({ owner: user._id }).populate(
+      'owner',
+      'username'
+    );
     const token = signToken(user._id);
 
     return res.json({
       token,
       user: { id: user._id, username: user.username },
+      cat: cat || null,
     });
   } catch (err) {
     return next(err);

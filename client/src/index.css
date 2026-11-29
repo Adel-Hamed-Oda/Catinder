@@ -17,12 +17,18 @@ body {
 .app-shell {
   position: relative;
   z-index: 1;
+  width: 100%;
   max-width: 420px;
   min-height: 100vh;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   padding: 12px 16px 28px;
+  transition: max-width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app-shell-authenticated {
+  max-width: 580px;
 }
 
 /* Background Cat Steps */
@@ -153,7 +159,15 @@ body {
 }
 
 .navbar {
-  margin-bottom: 16px;
+  padding-top: 34px;
+  margin-bottom: 24px;
+  transition: padding-top 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-bottom 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app-shell-authenticated .navbar {
+  padding-top: 2px;
+  margin-bottom: 14px;
 }
 
 .navbar-brand {
@@ -164,6 +178,11 @@ body {
   text-align: center;
   gap: 6px;
   padding: 12px 0 8px;
+  transition: padding 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app-shell-authenticated .navbar-brand {
+  padding: 4px 0 6px;
 }
 
 .brand-logo {
@@ -173,6 +192,12 @@ body {
   color: #ff5864;
   letter-spacing: -0.02em;
   animation: fadeIn 0.55s ease-out both;
+  transition: font-size 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app-shell-authenticated .brand-logo {
+  font-size: 2.35rem;
 }
 
 .navbar-links {
@@ -182,6 +207,7 @@ body {
   padding: 6px;
   border-radius: 999px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  animation: fadeIn 0.45s ease-out 0.12s both;
 }
 
 .navbar-links a {
@@ -417,13 +443,110 @@ body {
 /* Cat Card */
 .cat-card {
   background: #ffffff;
-  border-radius: 20px;
+  border-radius: 22px;
   overflow: hidden;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.08);
+}
+
+.app-shell-authenticated .cat-card-banner {
+  height: 220px;
+}
+
+.app-shell-authenticated .cat-card-banner-icon {
+  font-size: 5rem;
+}
+
+.app-shell-authenticated .cat-card-body {
+  padding: 22px 24px;
+}
+
+.app-shell-authenticated .cat-card-header h2 {
+  font-size: 1.55rem;
 }
 
 .cat-card-enter {
-  animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fadeIn 0.48s ease-out both;
+}
+
+.cat-card-fade-details .cat-detail-fade-1 {
+  animation: fadeIn 0.45s ease-out 0.05s both;
+}
+
+.cat-card-fade-details .cat-detail-fade-2 {
+  animation: fadeSlideUp 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+
+.cat-card-fade-details .cat-detail-fade-3 {
+  animation: fadeSlideUp 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+}
+
+.cat-card-fade-details .cat-detail-fade-4,
+.swipe-container > .cat-detail-fade-4 {
+  animation: fadeSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+}
+
+.swipe-stage-expand {
+  animation: cardGrowIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardGrowIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Draggable Swipe Card & Stamps */
+.swipe-card-draggable {
+  position: relative;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+  will-change: transform, opacity;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease-out;
+}
+
+.swipe-card-draggable.is-dragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+.swipe-stamp {
+  position: absolute;
+  top: 20px;
+  z-index: 10;
+  padding: 6px 14px;
+  border-radius: 10px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.swipe-stamp-like {
+  left: 20px;
+  color: #ff5864;
+  border: 3px solid #ff5864;
+  transform: rotate(-12deg);
+}
+
+.swipe-stamp-pass {
+  right: 20px;
+  color: #4b5563;
+  border: 3px solid #4b5563;
+  transform: rotate(12deg);
+}
+
+.swipe-drag-hint {
+  margin: -4px 0 0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #9ca3af;
 }
 
 .cat-card-image-wrap {

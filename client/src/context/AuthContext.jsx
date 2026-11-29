@@ -54,7 +54,12 @@ export function AuthProvider({ children }) {
     });
     localStorage.setItem('catinder_token', data.token);
     localStorage.setItem('catinder_user', JSON.stringify(data.user));
-    setLoadingCat(true);
+    if ('cat' in data) {
+      setMyCat(data.cat || null);
+      setLoadingCat(false);
+    } else {
+      setLoadingCat(true);
+    }
     setToken(data.token);
     setUser(data.user);
   }
